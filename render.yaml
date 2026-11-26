@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: stock-inventory-api
+    runtime: python
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    disk:
+      name: inventory-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: STOCK_DB_PATH
+        value: /var/data/inventory.sqlite3
+      - key: STOCK_JWT_SECRET
+        generateValue: true
