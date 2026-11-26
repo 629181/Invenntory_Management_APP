@@ -1,21 +1,23 @@
 import os
-import tempfile
 import unittest
 from unittest.mock import patch
+
+import mongomock
 
 
 class InventoryApiTest(unittest.TestCase):
     def setUp(self):
-        self.temp_dir = tempfile.TemporaryDirectory()
         self.env = patch.dict(os.environ, {
-            "STOCK_DB_PATH": os.path.join(self.temp_dir.name, "test.sqlite3"),
+            "STOCK_MONGODB_URI": "mongodb://localhost",
+            "STOCK_MONGODB_DATABASE": "stock_inventory_test",
+            "STOCK_MONGODB_TEST_MODE": "true",
             "STOCK_JWT_SECRET": "test-secret",
         })
         self.env.start()
         import main
-        main.DATABASE_PATH = os.environ["STOCK_DB_PATH"]
         main.JWT_SECRET = os.environ["STOCK_JWT_SECRET"]
-        main.initialize_database()
+        self.mongo = patch.object(main, "MongoClient", mongomock.MongoClient)
+        self.mongo.start()
         from fastapi.testclient import TestClient
         self.module = main
         self.client_context = TestClient(main.app)
@@ -23,8 +25,8 @@ class InventoryApiTest(unittest.TestCase):
 
     def tearDown(self):
         self.client_context.__exit__(None, None, None)
+        self.mongo.stop()
         self.env.stop()
-        self.temp_dir.cleanup()
 
     def test_company_registration_outlet_checkout_and_admin_sync(self):
         registration = self.client.post("/auth/register-admin", json={
@@ -95,6 +97,16 @@ class InventoryApiTest(unittest.TestCase):
         self.assertEqual(len(admin_sales), 1)
         self.assertEqual(admin_sales[0]["quantitySold"], 3)
 
+        overdraw_checkout = self.client.post("/outlet/checkout", headers=outlet_headers, json={
+            "items": [
+                {"itemId": "test-item", "quantity": 3},
+                {"itemId": "test-item", "quantity": 3},
+            ]
+        })
+        self.assertEqual(overdraw_checkout.status_code, 409)
+        unchanged_catalog = self.client.get("/outlet/catalog", headers=outlet_headers).json()
+        self.assertEqual(unchanged_catalog["items"][0]["outletStock"], 5)
+
         failed_checkout = self.client.post("/outlet/checkout", headers=outlet_headers, json={
             "items": [
                 {"itemId": "test-item", "quantity": 1},
@@ -118,11 +130,17 @@ class InventoryApiTest(unittest.TestCase):
         self.assertEqual(self.client.post("/auth/register-admin", json=payload).status_code, 201)
         self.assertEqual(self.client.post("/auth/register-admin", json=payload).status_code, 409)
         wrong_password = self.client.post("/auth/login", json={
-            "companyCode": "UNIQUE-ID",
-            "username": "unique_admin",
+            "companyCode": "unique-id",
+            "username": "UNIQUE_ADMIN",
             "password": "BadPassword123",
         })
         self.assertEqual(wrong_password.status_code, 401)
+        correct_password = self.client.post("/auth/login", json={
+            "companyCode": "unique-id",
+            "username": "UNIQUE_ADMIN",
+            "password": "SecurePass123",
+        })
+        self.assertEqual(correct_password.status_code, 200, correct_password.text)
 
 
 if __name__ == "__main__":
