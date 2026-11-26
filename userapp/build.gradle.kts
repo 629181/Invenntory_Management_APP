@@ -6,7 +6,7 @@ plugins {
 android {
     namespace = "com.example.stock_inventory_user"
     val apiUrl = providers.gradleProperty("stockApiBaseUrl")
-        .orElse("http://10.0.2.2:8000")
+        .orElse("https://invenntory-management-app.onrender.com")
         .get()
     compileSdk {
         version = release(37)

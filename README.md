@@ -11,10 +11,10 @@ The repository contains the administrator app (`:app`), the outlet sales app (`:
 5. Configure both Android builds with your service URL:
 
    ```properties
-   stockApiBaseUrl=https://YOUR-SERVICE.onrender.com
+   stockApiBaseUrl=https://invenntory-management-app.onrender.com
    ```
 
-   Put this in your user-level Gradle properties file, or pass `-PstockApiBaseUrl=https://YOUR-SERVICE.onrender.com` to Gradle. The default `http://10.0.2.2:8000` is for an Android emulator with the API running locally.
+   This is the default in both app modules. Override it with `-PstockApiBaseUrl=http://10.0.2.2:8000` when testing against a local API on an Android emulator.
 6. Build/install `:app` for administrators and `:userapp` for outlet staff.
 
 The API stores companies, inventory, outlet stock, allotments, suppliers, and sales in MongoDB. Stock transfers and sales use MongoDB transactions, so use a MongoDB replica set or sharded cluster (MongoDB Atlas clusters support transactions). The administrator creates each outlet with an outlet username and password. Share those credentials and the company's Company ID (shown in the admin app header) with that outlet. Outlet staff log in using the Company ID and outlet credentials.
