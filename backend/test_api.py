@@ -118,6 +118,83 @@ class InventoryApiTest(unittest.TestCase):
         self.assertEqual(unchanged_catalog["items"][0]["outletStock"], 5)
         self.assertEqual(len(self.client.get("/admin/sales", headers=admin_headers).json()), 1)
 
+        itemwise_discount = self.client.post("/outlet/checkout", headers=outlet_headers, json={
+            "items": [{"itemId": "test-item", "quantity": 2}],
+            "discountType": "itemwise",
+            "discountAmount": 2,
+        })
+        self.assertEqual(itemwise_discount.status_code, 201, itemwise_discount.text)
+        self.assertEqual(itemwise_discount.json()["subtotal"], 24)
+        self.assertEqual(itemwise_discount.json()["discountAmount"], 4)
+        self.assertEqual(itemwise_discount.json()["total"], 20)
+
+        billwise_discount = self.client.post("/outlet/checkout", headers=outlet_headers, json={
+            "items": [{"itemId": "test-item", "quantity": 1}],
+            "discountType": "billwise",
+            "discountPercent": 10,
+        })
+        self.assertEqual(billwise_discount.status_code, 201, billwise_discount.text)
+        self.assertEqual(billwise_discount.json()["total"], 10.8)
+        admin_sales = self.client.get("/admin/sales", headers=admin_headers).json()
+        itemwise_record = next(sale for sale in admin_sales if sale["discountAmount"] == 4)
+        billwise_record = next(sale for sale in admin_sales if sale["totalRevenue"] == 10.8)
+        self.assertEqual(itemwise_record["totalRevenue"], 20)
+        self.assertAlmostEqual(billwise_record["discountAmount"], 1.2)
+
+        invalid_discount = self.client.post("/outlet/checkout", headers=outlet_headers, json={
+            "items": [{"itemId": "test-item", "quantity": 1}],
+            "discountPercent": 10,
+            "discountAmount": 1,
+        })
+        self.assertEqual(invalid_discount.status_code, 422)
+
+        excessive_discount = self.client.post("/outlet/checkout", headers=outlet_headers, json={
+            "items": [{"itemId": "test-item", "quantity": 1}],
+            "discountType": "itemwise",
+            "discountAmount": 13,
+        })
+        self.assertEqual(excessive_discount.status_code, 422)
+
+        itemwise_percent = self.client.post("/outlet/checkout", headers=outlet_headers, json={
+            "items": [{"itemId": "test-item", "quantity": 1}],
+            "discountType": "itemwise",
+            "discountPercent": 25,
+        })
+        self.assertEqual(itemwise_percent.status_code, 201, itemwise_percent.text)
+        self.assertEqual(itemwise_percent.json()["total"], 9)
+
+        billwise_amount = self.client.post("/outlet/checkout", headers=outlet_headers, json={
+            "items": [{"itemId": "test-item", "quantity": 1}],
+            "discountType": "billwise",
+            "discountAmount": 2,
+        })
+        self.assertEqual(billwise_amount.status_code, 201, billwise_amount.text)
+        self.assertEqual(billwise_amount.json()["total"], 10)
+
+        restock = self.client.post("/admin/allotments", headers=admin_headers, json={
+            "itemId": "test-item",
+            "outletId": "test-outlet",
+            "quantity": 1,
+            "notes": "Discount loss test",
+        })
+        self.assertEqual(restock.status_code, 201, restock.text)
+        discounted_below_cost = self.client.post("/outlet/checkout", headers=outlet_headers, json={
+            "items": [{"itemId": "test-item", "quantity": 1}],
+            "discountType": "itemwise",
+            "discountAmount": 8,
+        })
+        self.assertEqual(discounted_below_cost.status_code, 201, discounted_below_cost.text)
+        self.assertEqual(discounted_below_cost.json()["total"], 4)
+
+        discounted_outlet = self.client.get("/admin/outlets", headers=admin_headers).json()[0]
+        self.assertAlmostEqual(discounted_outlet["totalRevenue"], 89.8)
+        self.assertAlmostEqual(discounted_outlet["totalProfit"], 44.8)
+        loss_sale = next(
+            sale for sale in self.client.get("/admin/sales", headers=admin_headers).json()
+            if sale["totalRevenue"] == 4
+        )
+        self.assertEqual(loss_sale["costPricePerUnit"], 5)
+
     def test_company_codes_are_unique_and_login_checks_password(self):
         payload = {
             "companyName": "Another Shop",

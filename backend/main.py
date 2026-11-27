@@ -8,10 +8,10 @@ import secrets
 import time
 import uuid
 from contextlib import asynccontextmanager
-from typing import Optional
+from typing import Literal, Optional
 
 from fastapi import Depends, FastAPI, Header, HTTPException
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from pymongo import ASCENDING, MongoClient, ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
@@ -122,6 +122,15 @@ class SaleLine(ApiModel):
 
 class CheckoutInput(ApiModel):
     items: list[SaleLine] = Field(min_length=1, max_length=100)
+    discount_type: Literal["itemwise", "billwise"] = "billwise"
+    discount_percent: Optional[float] = Field(default=None, gt=0, le=100, allow_inf_nan=False)
+    discount_amount: Optional[float] = Field(default=None, gt=0, allow_inf_nan=False)
+
+    @model_validator(mode="after")
+    def validate_discount(self):
+        if self.discount_percent is not None and self.discount_amount is not None:
+            raise ValueError("Provide either a discount percentage or amount, not both")
+        return self
 
 
 class AdminSaleInput(SaleInput):
@@ -336,12 +345,19 @@ def item_json(row: dict) -> dict:
 
 
 def sale_json(row: dict) -> dict:
+    total_revenue = row.get("total_revenue", row["quantity_sold"] * row["selling_price"])
     return {
         "id": row["_id"], "outletId": row["outlet_id"], "outletName": row["outlet_name"],
         "itemId": row["item_id"], "itemName": row["item_name"],
         "quantitySold": row["quantity_sold"], "costPricePerUnit": row["cost_price"],
-        "sellingPricePerUnit": row["selling_price"], "timestamp": row["timestamp"],
+        "sellingPricePerUnit": row["selling_price"], "totalRevenue": total_revenue,
+        "discountAmount": row["quantity_sold"] * row["selling_price"] - total_revenue,
+        "timestamp": row["timestamp"],
     }
+
+
+def sale_revenue(sale: dict) -> float:
+    return sale.get("total_revenue", sale["quantity_sold"] * sale["selling_price"])
 
 
 def outlet_json(row: dict) -> dict:
@@ -353,8 +369,8 @@ def outlet_json(row: dict) -> dict:
         "loginUsername": row["login_username"],
         "itemStockMap": {item["item_id"]: item["quantity"] for item in stock},
         "totalSalesCount": sum(sale["quantity_sold"] for sale in sales),
-        "totalRevenue": sum(sale["quantity_sold"] * sale["selling_price"] for sale in sales),
-        "totalProfit": sum(sale["quantity_sold"] * (sale["selling_price"] - sale["cost_price"]) for sale in sales),
+        "totalRevenue": sum(sale_revenue(sale) for sale in sales),
+        "totalProfit": sum(sale_revenue(sale) - sale["quantity_sold"] * sale["cost_price"] for sale in sales),
     }
 
 
@@ -725,6 +741,33 @@ def checkout_outlet(request: CheckoutInput, principal: dict = Depends(require_ou
                 raise HTTPException(status_code=409, detail=f"Insufficient stock for {item['name']}")
             items[item_id] = item
 
+        subtotal = sum(items[line.item_id]["selling_price"] * line.quantity for line in request.items)
+        if request.discount_amount is not None:
+            if request.discount_type == "itemwise":
+                if any(request.discount_amount > items[item_id]["selling_price"] for item_id in quantities):
+                    raise HTTPException(
+                        status_code=422,
+                        detail="Itemwise discount amount cannot exceed an item's unit price",
+                    )
+                discount_total = sum(
+                    round(request.discount_amount * line.quantity, 2) for line in request.items
+                )
+            else:
+                if request.discount_amount > subtotal:
+                    raise HTTPException(status_code=422, detail="Bill discount cannot exceed the bill total")
+                discount_total = request.discount_amount
+        elif request.discount_percent is not None:
+            if request.discount_type == "itemwise":
+                discount_total = sum(
+                    round(items[line.item_id]["selling_price"] * line.quantity * request.discount_percent / 100, 2)
+                    for line in request.items
+                )
+            else:
+                discount_total = round(subtotal * request.discount_percent / 100, 2)
+        else:
+            discount_total = 0.0
+        total = round(subtotal - discount_total, 2)
+
         for item_id, quantity in quantities.items():
             result = get_collection("outlet_stock").update_one(
                 {"item_id": item_id, "outlet_id": outlet_id, "quantity": {"$gte": quantity}},
@@ -734,14 +777,32 @@ def checkout_outlet(request: CheckoutInput, principal: dict = Depends(require_ou
                 raise HTTPException(status_code=409, detail=f"Insufficient stock for {items[item_id]['name']}")
 
         sales = []
-        total = 0.0
-        for line, sale_id in zip(request.items, sale_ids):
+        allocated_discount = 0.0
+        for index, (line, sale_id) in enumerate(zip(request.items, sale_ids)):
             item = items[line.item_id]
             sale = create_sale_document(sale_id, company_id, outlet, item, line.quantity, timestamp)
+            line_subtotal = item["selling_price"] * line.quantity
+            if request.discount_amount is not None and request.discount_type == "itemwise":
+                line_discount = request.discount_amount * line.quantity
+            elif request.discount_percent is not None and request.discount_type == "itemwise":
+                line_discount = round(line_subtotal * request.discount_percent / 100, 2)
+            elif index == len(request.items) - 1:
+                line_discount = round(discount_total - allocated_discount, 2)
+            elif subtotal > 0:
+                line_discount = round(discount_total * line_subtotal / subtotal, 2)
+            else:
+                line_discount = 0.0
+            allocated_discount += line_discount
+            sale["total_revenue"] = round(line_subtotal - line_discount, 2)
             get_collection("sales").insert_one(sale, **options)
             sales.append(sale_json(sale))
-            total += item["selling_price"] * line.quantity
-        return {"sales": sales, "total": total, "timestamp": timestamp}
+        return {
+            "sales": sales,
+            "subtotal": round(subtotal, 2),
+            "discountAmount": round(discount_total, 2),
+            "total": total,
+            "timestamp": timestamp,
+        }
 
     return run_transaction(apply)
 
