@@ -2514,8 +2514,8 @@ code {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.8fr 1fr 1fr 1fr;
-  gap: 36px;
+  grid-template-columns: 1.6fr 1fr 1fr 1.25fr 1fr;
+  gap: 32px;
   padding-bottom: 40px;
   border-bottom: 1px solid var(--border);
 }
@@ -2810,6 +2810,203 @@ code {
 }
 
 /* ==========================================================================
+   Legal, Policy & Contact Pages (Terms, Privacy, Refund, Contact)
+   ========================================================================== */
+.legal-hero {
+  padding: 54px 0 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-muted);
+}
+
+.legal-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--amber);
+  margin-bottom: 14px;
+}
+
+.legal-breadcrumb:hover {
+  text-decoration: underline;
+}
+
+.legal-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+}
+
+.legal-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.legal-main {
+  padding: 48px 0 80px;
+}
+
+.legal-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.legal-sidebar {
+  position: sticky;
+  top: 96px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.legal-sidebar h3 {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-subtle);
+  margin: 0 0 12px;
+}
+
+.legal-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.legal-nav a {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 7px 10px;
+  border-radius: 8px;
+  transition: all var(--transition);
+}
+
+.legal-nav a:hover,
+.legal-nav a.active {
+  background: var(--amber-soft);
+  color: var(--amber-on-soft);
+}
+
+.legal-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  box-shadow: var(--shadow-sm);
+}
+
+.legal-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  margin: 32px 0 10px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.legal-card h2:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.legal-card p {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+.legal-card ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legal-card li strong {
+  color: var(--text);
+}
+
+.legal-callout {
+  background: var(--amber-soft);
+  color: var(--amber-on-soft);
+  border: 1px solid rgba(217, 119, 6, 0.25);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin: 20px 0;
+  font-size: 0.92rem;
+}
+
+.legal-callout strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 22px;
+  font-size: 0.9rem;
+}
+
+.legal-table th,
+.legal-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+}
+
+.legal-table th {
+  background: var(--bg-muted);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.legal-table td {
+  color: var(--text-muted);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 20px 0;
+}
+
+.contact-box {
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.contact-box h4 {
+  font-family: var(--font-display);
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+}
+
+.contact-box p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
    Scroll Reveal Animations
    ========================================================================== */
 .reveal {
@@ -2888,9 +3085,24 @@ code {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
+
+  .legal-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .legal-sidebar {
+    position: static;
+  }
 }
 
 @media (max-width: 680px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .legal-card {
+    padding: 26px 20px;
+  }
   .nav-links,
   .nav-cta {
     display: none;

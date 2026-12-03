@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Deal It Stock Inventory Suite</title>
+  <meta name="description" content="Privacy Policy for Deal It Admin and Deal It Outlet Sales Android apps detailing local server P2P data ownership, security practices, and zero data selling." />
+  <link rel="icon" type="image/png" href="./assets/icon-admin.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-amber" aria-hidden="true"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand" aria-label="Deal It Home">
+        <img src="./assets/icon-admin.png" alt="Deal It App Icon" class="brand-icon" width="38" height="38" />
+        <div class="brand-text">
+          <span class="brand-name">Deal<span class="brand-accent">It</span></span>
+          <span class="brand-sub">Stock Suite</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html#apps">Apps</a>
+        <a href="./index.html#tour">Live Tour</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./privacy.html" style="color:var(--amber);">Privacy</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="siteThemeToggle" aria-label="Toggle dark and light theme" title="Toggle Dark / Light Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a href="./index.html#download" class="btn btn-primary btn-sm nav-cta">Get the Apps</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="container">
+      <a href="./index.html" class="legal-breadcrumb">← Back to Deal It Home</a>
+      <h1>Privacy Policy</h1>
+      <div class="legal-meta-bar">
+        <span>Product: Deal It — Stock Inventory Suite</span>
+        <span>•</span>
+        <span>Developer: Soumya Naskar</span>
+        <span>•</span>
+        <span>Last Updated: December 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="legal-main">
+    <div class="container legal-layout">
+      <aside class="legal-sidebar" aria-label="Policy Navigation">
+        <h3>Legal &amp; Policies</h3>
+        <nav class="legal-nav">
+          <a href="./terms.html">Terms &amp; Conditions</a>
+          <a href="./privacy.html" class="active">Privacy Policy</a>
+          <a href="./refund-policy.html">Cancellation &amp; Refund Policy</a>
+          <a href="./contact.html">Contact &amp; Business Details</a>
+        </nav>
+      </aside>
+
+      <article class="legal-card">
+        <div class="legal-callout">
+          <strong>Privacy-First Local Peer-to-Peer Architecture</strong>
+          Deal It is built on a local server-based shared peer-to-peer database connection and on-device storage. Your business inventory, sales figures, supplier records, and customer invoices remain under your own local control — we never sell, rent, or trade your business data.
+        </div>
+
+        <h2>1. Information Handled by the Applications</h2>
+        <p>When you configure and use <strong>Deal It Admin</strong> and <strong>Deal It Outlet Sales</strong>, the following business information is recorded solely to operate the software features you request:</p>
+        <ul>
+          <li><strong>Business &amp; Account Information:</strong> Company name, unique Company ID (Portal Code), business category, business mode (Private Shop or Multi-Outlet), administrator username/email, optional GSTIN, store phone number, and store address (used to format your A4 Tax Invoices).</li>
+          <li><strong>Operational Inventory &amp; Billing Records:</strong> Product names, cost/selling prices, stock quantities, low-stock thresholds, supplier contact information, outlet branch details, stock allotments, and customer billing/invoice records.</li>
+          <li><strong>License &amp; Payment References:</strong> Subscription tier, active outlet quota, and transaction reference IDs returned by the payment gateway strictly to verify and activate your software license.</li>
+        </ul>
+
+        <h2>2. How Data Is Stored &amp; Synchronized</h2>
+        <ul>
+          <li><strong>Local Server Shared Peer-to-Peer Database:</strong> Operational stock and sales data synchronize directly between your authorized Admin and Outlet Android devices through your local server peer-to-peer database connection.</li>
+          <li><strong>On-Device Storage:</strong> Private Shop records and session preferences are stored locally in your Android device's private app storage directory (<code>StockInventoryDB</code> CSV files and Android SharedPreferences).</li>
+          <li><strong>A4 PDF Invoices:</strong> Generated tax invoices are created locally on your device and shared only when you explicitly tap print or share via Android's system share sheet.</li>
+        </ul>
+
+        <h2>3. Payment Security &amp; Third-Party Payment Gateways</h2>
+        <p>Deal It <strong>does not collect, process, or store</strong> your credit/debit card numbers, CVV codes, net-banking passwords, or UPI PINs. When online license payments are processed through a PCI-DSS compliant payment gateway partner, sensitive financial credentials are entered directly into the gateway's secure checkout interface and handled under the payment provider's own privacy and security standards.</p>
+
+        <h2>4. Data Sharing &amp; Zero-Sale Guarantee</h2>
+        <p>We do not sell, rent, or disclose your business or customer data to advertisers, data brokers, or unrelated third parties. Information is shared only when strictly necessary to verify a software license payment with the payment gateway or when required by applicable Indian law.</p>
+
+        <h2>5. Security Measures</h2>
+        <ul>
+          <li>Passwords for Admin and Outlet logins are protected using strong cryptographic hashing (PBKDF2) rather than plain text.</li>
+          <li>Every session between Admin/Outlet devices and the local server is authenticated using signed bearer tokens scoped strictly to the registered Company ID.</li>
+          <li>Android application backups are restricted (<code>allowBackup="false"</code>) to prevent unauthorized extraction of local session tokens.</li>
+        </ul>
+
+        <h2>6. Your Rights &amp; Data Deletion</h2>
+        <p>Because your business records live on your local device and local peer-to-peer server, you retain full ownership and can edit, export, or permanently delete products, outlets, suppliers, or complete company records at any time. For assistance with license account deletion or privacy inquiries, please reach out via our <a href="./contact.html" style="color:var(--amber);text-decoration:underline;">Contact &amp; Support</a> page.</p>
+
+        <h2>7. Policy Updates</h2>
+        <p>We may update this Privacy Policy periodically as Deal It evolves. Any material revisions will be reflected on this page with an updated effective date.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom" style="padding-top:0;">
+      <span>© <span id="currentYear">2026</span> Deal It Stock Inventory Suite · Developed by Soumya Naskar</span>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="./index.html">Home</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./refund-policy.html">Refund Policy</a>
+        <a href="./contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

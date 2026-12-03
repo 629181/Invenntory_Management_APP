@@ -766,7 +766,7 @@
         priceBreakdownList.innerHTML = `
           <div class="breakdown-row"><span>Store Locations Included</span><strong>1 Private Shop</strong></div>
           <div class="breakdown-row"><span>POS Billing &amp; A4 GST PDFs</span><strong>Included</strong></div>
-          <div class="breakdown-row"><span>Local CSV + Cloud Sync</span><strong>Included</strong></div>
+          <div class="breakdown-row"><span>Local CSV + Local P2P Sync</span><strong>Included</strong></div>
           <div class="breakdown-row"><span>Monthly Total Payable</span><strong>${formatINR(PRICING.PRIVATE_SHOP_PRICE_MONTHLY)}</strong></div>
         `;
       }

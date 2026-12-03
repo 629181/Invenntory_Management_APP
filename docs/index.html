@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Deal It — Stock Inventory, POS Billing & Multi-Outlet Suite for Android</title>
-  <meta name="description" content="Deal It is a dual-app Android inventory, GST POS billing, supplier procurement, and real-time multi-outlet stock management suite powered by FastAPI and MongoDB." />
+  <meta name="description" content="Deal It is a dual-app Android inventory, GST POS billing, supplier procurement, and real-time multi-outlet stock management suite powered by a local server-based shared peer-to-peer database connection." />
   <meta property="og:title" content="Deal It — Stock Inventory & Multi-Outlet Retail Suite" />
   <meta property="og:description" content="Manage central warehouse stock, dispatch to branch outlets with 3-second real-time sync, print A4 GST PDF invoices, and track net profit live." />
   <meta property="og:type" content="website" />
@@ -94,7 +94,7 @@
         <div class="hero-copy reveal">
           <div class="pill-badge">
             <span class="pulse-dot"></span>
-            <span>Android v1.0 · Live 3s Cloud Sync · Razorpay Verified</span>
+            <span>Android v1.0 · Local Server P2P Sync · Transparent INR Plans</span>
           </div>
 
           <h1 class="hero-title">
@@ -132,7 +132,7 @@
             <div class="stat-divider"></div>
             <div class="stat-item">
               <span class="stat-val">3 sec</span>
-              <span class="stat-label">Real-Time Cloud Sync</span>
+              <span class="stat-label">Local P2P Sync</span>
             </div>
             <div class="stat-divider"></div>
             <div class="stat-item">
@@ -157,7 +157,7 @@
                 <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
                 <path d="M16 16h5v5"/>
               </svg>
-              Live 3s Sync · ACID
+              Live 3s Sync · P2P DB
             </span>
           </div>
 
@@ -356,7 +356,7 @@
               <li><strong>POS &amp; A4 GST PDF Invoices</strong> — B2B GSTIN, PO Ref, % or ₹ discounts &amp; billing history</li>
               <li><strong>Multi-Outlet &amp; Allotments</strong> — Branch credentials, quota tracker, date-filtered dispatch history</li>
               <li><strong>3rd-Party Procurement</strong> — Vendor directory with direct warehouse or outlet stock routing</li>
-              <li><strong>Light &amp; Dark Theme</strong> — Instant toggle with persistent on-device CSV + cloud MongoDB sync</li>
+              <li><strong>Light &amp; Dark Theme</strong> — Instant toggle with persistent on-device CSV + local server shared P2P database sync</li>
             </ul>
 
             <div class="app-card-foot">
@@ -396,7 +396,7 @@
               <li><strong>3-Second Auto-Sync Catalog</strong> — Fresh stock dispatches appear automatically without manual refresh</li>
               <li><strong>Live Stock Guard</strong> — Displays <em>"After this bill: X left"</em> and clamps cart limits automatically</li>
               <li><strong>Flexible Counter Discounts</strong> — Apply <strong>Itemwise</strong> or <strong>Billwise</strong> discounts by % or flat ₹</li>
-              <li><strong>Atomic Multi-Line Checkout</strong> — Validates &amp; deducts every cart line in one MongoDB transaction</li>
+              <li><strong>Atomic Multi-Line Checkout</strong> — Validates &amp; deducts every cart line together over your local P2P server</li>
               <li><strong>Instant HQ Reporting</strong> — Completed outlet sales update the Admin Dashboard profit live</li>
             </ul>
 
@@ -563,7 +563,7 @@
               <li>Percentage (%) or Flat (₹) discounts &amp; configurable GST%</li>
               <li>B2B Enterprise fields: Customer GSTIN, PO Ref, Place of Supply</li>
               <li>1-tap A4 PDF Tax Invoice generator &amp; print/share support</li>
-              <li>On-device ROM CSV persistence + cloud MongoDB analytics sync</li>
+              <li>On-device ROM CSV persistence + local server shared P2P database sync</li>
             </ul>
           </div>
 
@@ -584,7 +584,7 @@
 
             <ul class="check-list check-list-purple">
               <li>Create dedicated Outlet accounts with unique branch logins</li>
-              <li>Allot central stock to any branch via atomic MongoDB transfers</li>
+              <li>Allot central stock to any branch via atomic local server P2P transfers</li>
               <li>Full Allotment History filterable by Date Picker and Branch</li>
               <li>Built-in Outlet User App Preview &amp; Sale Simulator inside Admin</li>
               <li>Companion <strong>Deal It Outlet</strong> app for every branch counter</li>
@@ -600,7 +600,7 @@
         <div class="section-header reveal">
           <span class="eyebrow">Engineered for Reliability</span>
           <h2>Everything Needed to Run <span class="gradient-text">High-Velocity Inventory</span></h2>
-          <p>Every feature is backed by production FastAPI endpoints, MongoDB ACID transactions, and clean Jetpack Compose UI.</p>
+          <p>Every feature is backed by a local server-based shared peer-to-peer database architecture and clean Jetpack Compose UI.</p>
         </div>
 
         <div class="bento-grid">
@@ -623,9 +623,9 @@
           </article>
 
           <article class="bento-card reveal">
-            <div class="bento-icon purple">⚛️</div>
-            <h3>Atomic MongoDB Transactions</h3>
-            <p>Multi-line customer checkouts and central-to-outlet stock allotments execute inside MongoDB transactions. Every cart line is validated and deducted together — eliminating phantom stock or race conditions.</p>
+            <div class="bento-icon purple">🔗</div>
+            <h3>Local Server Shared P2P Database</h3>
+            <p>Multi-line customer checkouts and central-to-outlet stock allotments synchronize through your own local server-based shared peer-to-peer database connection — zero external cloud dependency, full data ownership, and consistent inventory across every device.</p>
           </article>
 
           <article class="bento-card reveal">
@@ -642,12 +642,12 @@
 
           <article class="bento-card bento-wide reveal">
             <div class="bento-icon amber">💳</div>
-            <h3>Server-Verified Razorpay Subscriptions</h3>
-            <p>Direct Android distribution backed by server-created Razorpay Checkout orders. The backend verifies signatures and confirms captured payments before activating licenses — transparent one-time payments with zero surprise auto-debits.</p>
+            <h3>Transparent INR Software Licensing</h3>
+            <p>Direct Android distribution with clear, upfront subscription plans for Private Single Stores and Multi-Outlet Chains. Licenses use straightforward one-time manual renewals with zero hidden auto-debits, backed by published Terms, Privacy, and Refund policies.</p>
             <div class="bento-tags">
-              <span>HMAC Signature Verified</span>
-              <span>Instant Quota Upgrade</span>
-              <span>No Hidden Auto-Debit</span>
+              <span>Transparent INR Pricing</span>
+              <span>Manual Renewals</span>
+              <span>Published Legal Policies</span>
             </div>
           </article>
         </div>
@@ -693,7 +693,7 @@
         <div class="section-header reveal">
           <span class="eyebrow">Transparent INR Pricing</span>
           <h2>Simple, Scalable Plans. <span class="gradient-text">Estimate Your Exact Cost.</span></h2>
-          <p>Powered by the exact pricing engine inside Deal It. Pay securely via Razorpay with manual renewals and zero hidden fees.</p>
+          <p>Powered by the exact pricing engine inside Deal It. Clear one-time manual renewals with transparent Terms and Refund policies.</p>
         </div>
 
         <div class="pricing-wrapper reveal">
@@ -758,7 +758,7 @@
                   <li>Full POS Billing Cart with % and ₹ discounts</li>
                   <li>B2B GSTIN fields &amp; A4 Tax Invoice PDF generator</li>
                   <li>In-House &amp; 3rd-Party Stock + Low-Stock Alerts</li>
-                  <li>On-Device CSV Database + Cloud MongoDB Sync</li>
+                  <li>On-Device CSV + Local Server P2P Sync</li>
                 </ul>
               </div>
             </div>
@@ -787,7 +787,7 @@
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                   <path d="m9 12 2 2 4-4"/>
                 </svg>
-                <span>Secured by Razorpay Checkout · One-time manual renewal · Verified server-side</span>
+                <span>One-time manual renewal · No auto-debits · Review our <a href="./terms.html" style="color:#fcd34d;text-decoration:underline;">Terms</a> &amp; <a href="./refund-policy.html" style="color:#fcd34d;text-decoration:underline;">Refund Policy</a></span>
               </div>
             </div>
           </div>
@@ -834,10 +834,10 @@
             <span class="tech-label">Architecture &amp; Stack:</span>
             <span class="tech-pill">Kotlin &amp; Jetpack Compose</span>
             <span class="tech-pill">Material 3 (Dark/Light)</span>
-            <span class="tech-pill">FastAPI Python Backend</span>
-            <span class="tech-pill">MongoDB Atlas ACID</span>
-            <span class="tech-pill">Render Cloud Blueprint</span>
-            <span class="tech-pill">Razorpay Checkout SDK</span>
+            <span class="tech-pill">Local Server Backend</span>
+            <span class="tech-pill">Shared P2P Database Sync</span>
+            <span class="tech-pill">On-Device CSV Storage</span>
+            <span class="tech-pill">A4 PDF GST Engine</span>
             <a href="https://github.com/629181/Invenntory_Management_APP" target="_blank" rel="noopener noreferrer" class="tech-pill tech-link">View Source on GitHub ↗</a>
           </div>
         </div>
@@ -879,7 +879,7 @@
               <span class="faq-chevron">+</span>
             </button>
             <div class="faq-answer">
-              <p>Both Deal It Admin and Deal It Outlet automatically refresh live data from the cloud API every <strong>3 seconds</strong> while signed in. All stock allotments and multi-line outlet checkouts run inside MongoDB transactions so stock levels remain strictly accurate even during busy rushes.</p>
+              <p>Both Deal It Admin and Deal It Outlet automatically refresh live data every <strong>3 seconds</strong> through your local server-based shared peer-to-peer database connection. Stock allotments and multi-line outlet checkouts sync consistently across connected devices while keeping all business records strictly under your own local control.</p>
             </div>
           </div>
 
@@ -895,21 +895,21 @@
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>How do subscriptions, upgrades, and Razorpay payments work?</span>
+              <span>How do subscriptions, renewals, and billing work?</span>
               <span class="faq-chevron">+</span>
             </button>
             <div class="faq-answer">
-              <p>Payments use server-created one-time Razorpay Checkout orders. Our backend verifies the cryptographic Razorpay signature and confirms payment capture before activating or upgrading your outlet quota. There are no surprise automatic renewals — you renew manually whenever you choose.</p>
+              <p>Deal It uses transparent, upfront INR subscription tiers (₹499/month for Private Single Store; from ₹999/month for Multi-Outlet Chains). Payments are one-time manual license activations with no hidden auto-renewals. Full pricing, delivery, and refund details are published on our <a href="./terms.html" style="color:var(--amber);text-decoration:underline;">Terms &amp; Conditions</a> and <a href="./refund-policy.html" style="color:var(--amber);text-decoration:underline;">Cancellation &amp; Refund Policy</a> pages.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>Can I self-host the backend or build the Android apps from source?</span>
+              <span>Do I need a paid cloud database to run Deal It?</span>
               <span class="faq-chevron">+</span>
             </button>
             <div class="faq-answer">
-              <p>Yes! The repository includes a complete <code>render.yaml</code> blueprint for deploying the FastAPI + MongoDB Atlas backend on Render, and Gradle scripts supporting custom <code>stockApiBaseUrl</code>, reverse-DNS application IDs, and signed release APK builds.</p>
+              <p>No! Deal It is designed around a <strong>local server-based shared peer-to-peer database connection</strong> along with persistent on-device CSV storage. Your store or outlet network keeps full ownership of its inventory and billing records locally without relying on third-party cloud database hosting.</p>
             </div>
           </div>
         </div>
@@ -947,16 +947,23 @@
       </div>
 
       <div class="footer-col">
-        <h4>Developers</h4>
-        <a href="https://github.com/629181/Invenntory_Management_APP" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-        <a href="https://github.com/629181/Invenntory_Management_APP/blob/main/README.md" target="_blank" rel="noopener noreferrer">Deployment Docs</a>
-        <a href="https://invenntory-management-app.onrender.com/health" target="_blank" rel="noopener noreferrer">Cloud API Health</a>
+        <h4>Legal &amp; Policies</h4>
+        <a href="./terms.html">Terms &amp; Conditions</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./refund-policy.html">Cancellation &amp; Refund Policy</a>
+        <a href="./contact.html">Contact &amp; Support</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.facebook.com/profile.php?id=61576082004040" target="_blank" rel="noopener noreferrer">Soumya Naskar</a>
+        <a href="https://github.com/629181/Invenntory_Management_APP" target="_blank" rel="noopener noreferrer">GitHub Project</a>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <span>© <span id="currentYear">2026</span> Deal It Stock Inventory Suite. Built with Kotlin, Jetpack Compose, FastAPI &amp; MongoDB.</span>
-      <span>Static site ready for GitHub Pages</span>
+      <span>© <span id="currentYear">2026</span> Deal It Stock Inventory Suite. Built with Kotlin, Jetpack Compose &amp; Local P2P Server Sync.</span>
+      <span>Developed by Soumya Naskar</span>
     </div>
   </footer>
 
@@ -1071,7 +1078,7 @@
           </li>
           <li>
             <strong>Register &amp; Connect</strong>
-            <p>Launch Deal It Admin, create your Company Portal (Private Shop or Multi-Outlet), and start managing stock immediately with real-time cloud sync.</p>
+            <p>Launch Deal It Admin, create your Company Portal (Private Shop or Multi-Outlet), and start managing stock immediately over your local server peer-to-peer connection.</p>
           </li>
         </ol>
         <div class="modal-actions">
