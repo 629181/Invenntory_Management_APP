@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deal It — Stock Inventory, POS Billing & Multi-Outlet Suite for Android</title>
-  <meta name="description" content="Deal It is a dual-app Android inventory, GST POS billing, supplier procurement, and real-time multi-outlet stock management suite powered by a local server-based shared peer-to-peer database connection." />
-  <meta property="og:title" content="Deal It — Stock Inventory & Multi-Outlet Retail Suite" />
-  <meta property="og:description" content="Manage central warehouse stock, dispatch to branch outlets with 3-second real-time sync, print A4 GST PDF invoices, and track net profit live." />
+  <title>Deal It — Stock Inventory, POS Billing & Multi-Outlet Suite for Android & Windows Desktop</title>
+  <meta name="description" content="Deal It is a cross-platform Android and Windows Desktop inventory, GST POS billing, supplier procurement, and real-time multi-outlet stock management suite with offline CSV storage and live Firebase cloud sync." />
+  <meta property="og:title" content="Deal It — Stock Inventory & Multi-Outlet Retail Suite (Android + Windows)" />
+  <meta property="og:description" content="Manage central warehouse stock, dispatch to branch outlets in real time across Windows PCs and Android phones, print A4 GST PDF invoices, and track net profit live." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="./assets/hero-store-ops.jpg" />
   <link rel="icon" type="image/png" href="./assets/icon-admin.png" />
@@ -36,7 +36,8 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#apps">Apps</a>
-        <a href="#tour">Live Tour</a>
+        <a href="#desktop">Desktop</a>
+        <a href="#tour">Mobile Tour</a>
         <a href="#modes">Business Modes</a>
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
@@ -72,12 +73,13 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav" id="mobileNav" aria-hidden="true">
       <a href="#apps">Dual Apps</a>
-      <a href="#tour">Interactive App Tour</a>
+      <a href="#desktop">Windows Desktop Showcase</a>
+      <a href="#tour">Interactive Mobile Tour</a>
       <a href="#modes">Business Modes</a>
       <a href="#features">Features</a>
       <a href="#pricing">Pricing Calculator</a>
       <a href="#faq">FAQ</a>
-      <a href="#download" class="btn btn-primary mobile-nav-cta">Download Android APKs</a>
+      <a href="#download" class="btn btn-primary mobile-nav-cta">Download Android &amp; Windows</a>
     </div>
   </header>
 
@@ -88,16 +90,16 @@
         <div class="hero-copy reveal">
           <div class="pill-badge">
             <span class="pulse-dot"></span>
-            <span>Android v1.0 · Local Server P2P Sync · Transparent INR Plans</span>
+            <span>Android &amp; Windows Desktop · Real-Time Cloud + Offline CSV · INR Plans</span>
           </div>
 
           <h1 class="hero-title">
             Command Your Stock.<br />
-            <span class="gradient-text">Empower Every Counter.</span>
+            <span class="gradient-text">Mobile &amp; Desktop Counters.</span>
           </h1>
 
           <p class="hero-subtitle">
-            <strong>Deal It</strong> pairs an executive <strong>Admin App</strong> for central inventory, supplier procurement, A4 GST PDF billing &amp; profit analytics with a dedicated <strong>Outlet Sales App</strong> for branch counters — synced atomically every 3 seconds.
+            <strong>Deal It</strong> pairs an executive <strong>Admin Suite</strong> for central inventory, supplier procurement, A4 GST PDF billing &amp; profit analytics with a dedicated <strong>Outlet Sales POS</strong> for branch counters — available natively on <strong>Android</strong> and standalone <strong>Windows Desktop (.exe)</strong>.
           </p>
 
           <div class="hero-ctas">
@@ -107,26 +109,27 @@
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
-              <span>Download Android APKs</span>
+              <span>Download Android &amp; PC</span>
             </a>
-            <a href="#tour" class="btn btn-outline btn-lg">
+            <a href="#desktop" class="btn btn-outline btn-lg">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-                <line x1="12" y1="18" x2="12.01" y2="18"/>
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
               </svg>
-              <span>Try Interactive App Tour</span>
+              <span>Explore Desktop Screens</span>
             </a>
           </div>
 
           <div class="hero-stats">
             <div class="stat-item">
-              <span class="stat-val">2 Apps</span>
-              <span class="stat-label">Admin + Outlet Native</span>
+              <span class="stat-val">Android + PC</span>
+              <span class="stat-label">4 Native Builds</span>
             </div>
             <div class="stat-divider"></div>
             <div class="stat-item">
-              <span class="stat-val">3 sec</span>
-              <span class="stat-label">Local P2P Sync</span>
+              <span class="stat-val">Live Sync</span>
+              <span class="stat-label">Cloud + Offline CSV</span>
             </div>
             <div class="stat-divider"></div>
             <div class="stat-item">
@@ -323,9 +326,9 @@
     <section class="section" id="apps">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Dual-App Android Ecosystem</span>
-          <h2>Two Purpose-Built Apps. <span class="gradient-text">One Source of Truth.</span></h2>
-          <p>Designed natively in Kotlin &amp; Jetpack Compose Material 3 with distinct visual identities so HQ owners and counter staff never mix workflows.</p>
+          <span class="eyebrow">Cross-Platform Dual-App Ecosystem</span>
+          <h2>Two Purpose-Built Apps. <span class="gradient-text">Android &amp; Windows Desktop.</span></h2>
+          <p>Run Deal It natively on Android phones or standalone Windows PCs with distinct visual identities and seamless real-time sync so HQ owners and counter staff stay effortlessly aligned.</p>
         </div>
 
         <div class="apps-grid">
@@ -353,20 +356,26 @@
               <li><strong>Light &amp; Dark Theme</strong> — Instant toggle with persistent on-device CSV + local server shared P2P database sync</li>
             </ul>
 
-            <div class="app-card-foot">
+            <div class="app-card-foot app-card-foot-dual">
               <div class="apk-meta">
-                <span>Android 7.0+ (API 24)</span>
+                <span>Android 7.0+ (~20.2 MB)</span>
                 <span>•</span>
-                <span>~20.1 MB APK</span>
+                <span>Windows 10/11 64-bit (~30.6 MB)</span>
               </div>
-              <a href="./downloads/admin.apk" download="DealIt-Admin.apk" class="btn btn-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>
-                <span>Download Admin APK</span>
-              </a>
+              <div class="dual-dl-btns">
+                <a href="./downloads/DealIt-Admin-Desktop.exe" download="Deal It.exe" class="btn btn-primary btn-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+                  </svg>
+                  <span>Windows .exe</span>
+                </a>
+                <a href="./downloads/admin.apk" download="DealIt-Admin.apk" class="btn btn-outline btn-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span>Android APK</span>
+                </a>
+              </div>
             </div>
           </div>
 
@@ -394,20 +403,117 @@
               <li><strong>Instant HQ Reporting</strong> — Completed outlet sales update the Admin Dashboard profit live</li>
             </ul>
 
-            <div class="app-card-foot">
+            <div class="app-card-foot app-card-foot-dual">
               <div class="apk-meta">
-                <span>Android 7.0+ (API 24)</span>
+                <span>Android 7.0+ (~19.2 MB)</span>
                 <span>•</span>
-                <span>~19.2 MB APK</span>
+                <span>Windows 10/11 64-bit (~30.3 MB)</span>
               </div>
-              <a href="./downloads/user.apk" download="DealIt-Outlet.apk" class="btn btn-purple">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>
-                <span>Download Outlet APK</span>
-              </a>
+              <div class="dual-dl-btns">
+                <a href="./downloads/DealIt-Outlets-Desktop.exe" download="Deal It Outlets.exe" class="btn btn-purple btn-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+                  </svg>
+                  <span>Windows .exe</span>
+                </a>
+                <a href="./downloads/user.apk" download="DealIt-Outlet.apk" class="btn btn-outline btn-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span>Android APK</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WINDOWS DESKTOP SHOWCASE & INTERACTIVE SCREEN SAMPLES -->
+    <section class="section desktop-section" id="desktop">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Windows Desktop Edition</span>
+          <h2>Full-Screen Counter Power. <span class="gradient-text">Built for Windows PCs.</span></h2>
+          <p>Explore live, interactive widescreen samples of both <strong>Deal It.exe</strong> (Admin &amp; Private Shop POS) and <strong>Deal It Outlets.exe</strong> (Royal Purple Branch Counter). Zero Python or setup required — double-click and start billing.</p>
+        </div>
+
+        <!-- Desktop Screen Selector Pills + Theme Switch -->
+        <div class="desktop-controls-bar reveal">
+          <div class="desktop-tabs" role="tablist" aria-label="Windows Desktop Screen Samples">
+            <button type="button" class="desktop-tab active" role="tab" aria-selected="true" data-dscreen="admin-dashboard">
+              <img src="./assets/icon-admin.png" alt="" width="20" height="20" />
+              <span>Admin Dashboard</span>
+              <span class="mini-tag amber">Deal It.exe</span>
+            </button>
+            <button type="button" class="desktop-tab" role="tab" aria-selected="false" data-dscreen="admin-inventory">
+              <img src="./assets/icon-admin.png" alt="" width="20" height="20" />
+              <span>Inventory Table</span>
+              <span class="mini-tag amber">Deal It.exe</span>
+            </button>
+            <button type="button" class="desktop-tab" role="tab" aria-selected="false" data-dscreen="admin-pos">
+              <img src="./assets/icon-admin.png" alt="" width="20" height="20" />
+              <span>Split-Pane GST POS</span>
+              <span class="mini-tag amber">Private Shop</span>
+            </button>
+            <button type="button" class="desktop-tab" role="tab" aria-selected="false" data-dscreen="outlets-pos">
+              <img src="./assets/icon-outlet.png" alt="" width="20" height="20" />
+              <span>Branch Counter POS</span>
+              <span class="mini-tag purple">Outlets.exe</span>
+            </button>
+          </div>
+
+          <button type="button" class="phone-theme-btn" id="desktopThemeToggle">
+            <span id="desktopThemeIcon">🌙</span>
+            <span id="desktopThemeText">Desktop Dark Mode</span>
+          </button>
+        </div>
+
+        <!-- Interactive Windows 11 Application Window -->
+        <div class="desktop-stage reveal">
+          <div class="win-frame" id="desktopWindow" data-win-theme="light" data-win-accent="amber">
+            <div class="win-titlebar">
+              <div class="win-title-left">
+                <img src="./assets/icon-admin.png" alt="" id="winTitleIcon" width="18" height="18" />
+                <span id="winTitleText">Deal It — Desktop Stock Inventory, POS &amp; Multi-Outlet Suite</span>
+                <span class="win-pill" id="winModePill">Windows 11 Native App Mode</span>
+              </div>
+              <div class="win-controls" aria-hidden="true">
+                <span class="win-ctrl">─</span>
+                <span class="win-ctrl">□</span>
+                <span class="win-ctrl win-close">✕</span>
+              </div>
+            </div>
+
+            <!-- Interactive Widescreen App Viewport -->
+            <div class="win-viewport" id="desktopViewport">
+              <!-- Hydrated interactively by script.js -->
+            </div>
+          </div>
+          <p class="stage-hint">Interactive Windows desktop preview — click sidebar tabs, filter time ranges or categories, adjust POS cart items, test Billwise/Itemwise discounts, or toggle Desktop Dark Mode.</p>
+        </div>
+
+        <!-- Cross-Platform Desktop Architecture Highlights -->
+        <div class="desktop-highlights-grid reveal">
+          <div class="dh-card">
+            <div class="dh-icon amber">💻</div>
+            <div>
+              <h3>Standalone Single-File .exe</h3>
+              <p>Shipped as self-contained 64-bit Windows executables with embedded icons — no Python, runtime installs, or command lines needed.</p>
+            </div>
+          </div>
+          <div class="dh-card">
+            <div class="dh-icon purple">🔄</div>
+            <div>
+              <h3>PC ↔ Android Live Sync</h3>
+              <p>Run <strong>Deal It.exe</strong> on your office PC while branch staff sell on <strong>Deal It Outlets.exe</strong> or Android phones — all sharing live inventory.</p>
+            </div>
+          </div>
+          <div class="dh-card">
+            <div class="dh-icon emerald">🖨️</div>
+            <div>
+              <h3>Counter-Ready Printing &amp; QR</h3>
+              <p>Print A4 GST Tax Invoice PDFs directly to office printers, store Private Shop CSV records locally, and activate via Desktop PhonePe QR.</p>
             </div>
           </div>
         </div>
@@ -795,29 +901,65 @@
         <div class="download-box reveal">
           <div class="download-top">
             <div>
-              <span class="eyebrow">Direct Android Distribution</span>
+              <span class="eyebrow">Direct Cross-Platform Distribution</span>
               <h2>Ready to Modernize Your Inventory?</h2>
-              <p>Download the ready-to-install Android APKs directly and get your company portal running in minutes.</p>
+              <p>Download standalone <strong>Windows Desktop (.exe)</strong> builds or direct <strong>Android (.apk)</strong> packages — run HQ and branch counters on any mix of PCs and phones.</p>
             </div>
             <button class="btn btn-outline" id="openInstallGuideBtn" type="button">
-              <span>APK Install Guide</span>
+              <span>Windows &amp; APK Setup Guide</span>
             </button>
           </div>
 
+          <div class="dl-platform-tabs" role="tablist" aria-label="Filter Downloads by Platform">
+            <button type="button" class="dl-ptab active" data-dl-platform="all">All Platforms (4)</button>
+            <button type="button" class="dl-ptab" data-dl-platform="windows">Windows Desktop (.exe)</button>
+            <button type="button" class="dl-ptab" data-dl-platform="android">Android Mobile (.apk)</button>
+          </div>
+
           <div class="download-cards">
-            <div class="dl-card">
-              <img src="./assets/icon-admin.png" alt="Deal It Admin Icon" width="56" height="56" />
+            <div class="dl-card" data-platform="windows">
+              <img src="./assets/icon-admin.png" alt="Deal It Admin Desktop Icon" width="56" height="56" />
               <div class="dl-info">
-                <strong>Deal It Admin (v1.0)</strong>
-                <span>For Store Owners &amp; HQ Managers · <code>admin.apk</code> (~20.1 MB)</span>
+                <div class="dl-title-row">
+                  <strong>Deal It Desktop — Admin Suite</strong>
+                  <span class="mini-tag amber">Windows 10/11</span>
+                </div>
+                <span>Standalone 64-bit PC App · <code>Deal It.exe</code> (~30.6 MB)</span>
+              </div>
+              <a href="./downloads/DealIt-Admin-Desktop.exe" download="Deal It.exe" class="btn btn-primary btn-sm">Download .exe</a>
+            </div>
+
+            <div class="dl-card" data-platform="windows">
+              <img src="./assets/icon-outlet.png" alt="Deal It Outlets Desktop Icon" width="56" height="56" />
+              <div class="dl-info">
+                <div class="dl-title-row">
+                  <strong>Deal It Outlets — Desktop POS</strong>
+                  <span class="mini-tag purple">Windows 10/11</span>
+                </div>
+                <span>Branch Counter PC App · <code>Deal It Outlets.exe</code> (~30.3 MB)</span>
+              </div>
+              <a href="./downloads/DealIt-Outlets-Desktop.exe" download="Deal It Outlets.exe" class="btn btn-purple btn-sm">Download .exe</a>
+            </div>
+
+            <div class="dl-card" data-platform="android">
+              <img src="./assets/icon-admin.png" alt="Deal It Admin Android Icon" width="56" height="56" />
+              <div class="dl-info">
+                <div class="dl-title-row">
+                  <strong>Deal It Admin (Android v1.0)</strong>
+                  <span class="mini-tag amber">Android 7.0+</span>
+                </div>
+                <span>For Store Owners &amp; HQ Managers · <code>admin.apk</code> (~20.2 MB)</span>
               </div>
               <a href="./downloads/admin.apk" download="DealIt-Admin.apk" class="btn btn-primary btn-sm">Download APK</a>
             </div>
 
-            <div class="dl-card">
-              <img src="./assets/icon-outlet.png" alt="Deal It Outlet Icon" width="56" height="56" />
+            <div class="dl-card" data-platform="android">
+              <img src="./assets/icon-outlet.png" alt="Deal It Outlet Android Icon" width="56" height="56" />
               <div class="dl-info">
-                <strong>Deal It Outlet Sales (v1.0)</strong>
+                <div class="dl-title-row">
+                  <strong>Deal It Outlet Sales (Android v1.0)</strong>
+                  <span class="mini-tag purple">Android 7.0+</span>
+                </div>
                 <span>For Branch Counter Staff · <code>user.apk</code> (~19.2 MB)</span>
               </div>
               <a href="./downloads/user.apk" download="DealIt-Outlet.apk" class="btn btn-purple btn-sm">Download APK</a>
@@ -826,12 +968,12 @@
 
           <div class="tech-stack-strip">
             <span class="tech-label">Architecture &amp; Stack:</span>
+            <span class="tech-pill">Windows Standalone .exe</span>
             <span class="tech-pill">Kotlin &amp; Jetpack Compose</span>
-            <span class="tech-pill">Material 3 (Dark/Light)</span>
-            <span class="tech-pill">Local Server Backend</span>
-            <span class="tech-pill">Shared P2P Database Sync</span>
-            <span class="tech-pill">On-Device CSV Storage</span>
-            <span class="tech-pill">A4 PDF GST Engine</span>
+            <span class="tech-pill">Firebase Realtime Sync</span>
+            <span class="tech-pill">Offline On-Device CSV</span>
+            <span class="tech-pill">A4 GST PDF Engine</span>
+            <span class="tech-pill">Light &amp; Dark Themes</span>
           </div>
         </div>
       </div>
@@ -898,6 +1040,16 @@
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
+              <span>Can I use Deal It on both Windows Desktop PCs and Android phones together?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes! Both <strong>Deal It.exe</strong> (Admin) and <strong>Deal It Outlets.exe</strong> (Branch POS) are standalone 64-bit Windows apps that connect to the exact same Firebase Realtime Database as the Android APKs in Multi-Outlet mode. You can manage central inventory on your office PC while branch counters bill customers from Android phones or Windows billing PCs simultaneously. Private Shop mode runs 100% offline using local CSV files on your device.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
               <span>Do I need a paid cloud database to run Deal It?</span>
               <span class="faq-chevron">+</span>
             </button>
@@ -927,6 +1079,7 @@
       <div class="footer-col">
         <h4>Product</h4>
         <a href="#apps">Dual Apps</a>
+        <a href="#desktop">Windows Desktop</a>
         <a href="#tour">Interactive Tour</a>
         <a href="#modes">Business Modes</a>
         <a href="#pricing">Pricing Calculator</a>
@@ -934,9 +1087,10 @@
 
       <div class="footer-col">
         <h4>Downloads</h4>
-        <a href="./downloads/admin.apk" download="DealIt-Admin.apk">Deal It Admin APK</a>
-        <a href="./downloads/user.apk" download="DealIt-Outlet.apk">Deal It Outlet APK</a>
-        <a href="#download">System Requirements</a>
+        <a href="./downloads/DealIt-Admin-Desktop.exe" download="Deal It.exe">Deal It Desktop (.exe)</a>
+        <a href="./downloads/DealIt-Outlets-Desktop.exe" download="Deal It Outlets.exe">Deal It Outlets (.exe)</a>
+        <a href="./downloads/admin.apk" download="DealIt-Admin.apk">Deal It Admin (.apk)</a>
+        <a href="./downloads/user.apk" download="DealIt-Outlet.apk">Deal It Outlet (.apk)</a>
       </div>
 
       <div class="footer-col">
@@ -1048,34 +1202,45 @@
     </div>
   </div>
 
-  <!-- MODAL 2: APK INSTALL GUIDE -->
+  <!-- MODAL 2: WINDOWS & ANDROID SETUP GUIDE -->
   <div class="modal-backdrop" id="installModal" aria-hidden="true" role="dialog" aria-labelledby="installModalTitle">
     <div class="modal-dialog modal-sm">
       <div class="modal-head">
         <div>
-          <h3 id="installModalTitle">Installing Deal It Android APKs</h3>
-          <p>Quick 3-step guide for direct Android installation</p>
+          <h3 id="installModalTitle">Installing Deal It on Windows &amp; Android</h3>
+          <p>Quick setup steps for standalone PC executables and Android APKs</p>
         </div>
         <button class="modal-close" data-close-modal="installModal" aria-label="Close modal">✕</button>
       </div>
       <div class="modal-body">
+        <div class="install-platform-heading">Windows 10 / 11 Desktop (.exe)</div>
         <ol class="install-steps">
           <li>
-            <strong>Download the right APK</strong>
-            <p>Install <code>admin.apk</code> on the business owner or warehouse manager's Android device (Android 7.0+). For multi-outlet branches, install <code>user.apk</code> on each branch counter phone.</p>
+            <strong>Download the standalone executable</strong>
+            <p>Download <code>Deal It.exe</code> for Store Owners / HQ Admins, and <code>Deal It Outlets.exe</code> for branch billing PCs. No Python or extra dependencies required.</p>
           </li>
           <li>
-            <strong>Allow APK Installation</strong>
-            <p>Tap the downloaded APK in your notifications or Files app. If prompted, tap <em>Settings → Allow from this source</em> for your browser or file manager.</p>
+            <strong>Run directly</strong>
+            <p>Double-click the <code>.exe</code> to open the native desktop window. If Windows SmartScreen prompts on first run, click <em>More info → Run anyway</em>. Local CSV data &amp; PDF invoices save cleanly under <code>%LOCALAPPDATA%\Deal_It\data</code>.</p>
+          </li>
+        </ol>
+
+        <div class="install-platform-heading">Android Mobile (.apk)</div>
+        <ol class="install-steps">
+          <li>
+            <strong>Download &amp; allow APK installation</strong>
+            <p>Install <code>admin.apk</code> on the owner's Android phone (Android 7.0+) and <code>user.apk</code> on branch counter devices. Enable <em>Allow from this source</em> when prompted.</p>
           </li>
           <li>
-            <strong>Register &amp; Connect</strong>
-            <p>Launch Deal It Admin, create your Company Portal (Private Shop or Multi-Outlet), and start managing stock immediately over your local server peer-to-peer connection.</p>
+            <strong>Register &amp; Sync Across Devices</strong>
+            <p>Create your Company Portal in Private Shop (Offline CSV) or Multi-Outlet (Live Cloud Sync) mode and connect PCs and phones effortlessly.</p>
           </li>
         </ol>
         <div class="modal-actions">
-          <a href="./downloads/admin.apk" download="DealIt-Admin.apk" class="btn btn-primary btn-sm">Download Admin APK</a>
-          <a href="./downloads/user.apk" download="DealIt-Outlet.apk" class="btn btn-purple btn-sm">Download Outlet APK</a>
+          <a href="./downloads/DealIt-Admin-Desktop.exe" download="Deal It.exe" class="btn btn-primary btn-sm">Deal It.exe (PC)</a>
+          <a href="./downloads/DealIt-Outlets-Desktop.exe" download="Deal It Outlets.exe" class="btn btn-purple btn-sm">Outlets.exe (PC)</a>
+          <a href="./downloads/admin.apk" download="DealIt-Admin.apk" class="btn btn-outline btn-sm">Admin APK</a>
+          <a href="./downloads/user.apk" download="DealIt-Outlet.apk" class="btn btn-outline btn-sm">Outlet APK</a>
         </div>
       </div>
     </div>

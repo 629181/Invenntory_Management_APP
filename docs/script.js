@@ -96,10 +96,10 @@
 
   // Sample products directly from BillingsScreen.kt & CsvDatabaseManager.kt
   const catalogItems = [
-    { id: 'sample_1', name: 'Fresh Cream Cake (1 kg)', category: 'IN_HOUSE', costPrice: 250, sellingPrice: 450, stock: 15, minStock: 10, unit: 'Pcs', supplier: 'In-House Bakery' },
-    { id: 'sample_2', name: 'Chocolate Brownie', category: 'IN_HOUSE', costPrice: 30, sellingPrice: 80, stock: 40, minStock: 15, unit: 'Pcs', supplier: 'In-House Bakery' },
-    { id: 'sample_3', name: 'Butter Croissant', category: 'IN_HOUSE', costPrice: 25, sellingPrice: 60, stock: 6, minStock: 12, unit: 'Pcs', supplier: 'In-House Bakery' },
-    { id: 'sample_4', name: 'Artisanal Bread Loaf', category: 'IN_HOUSE', costPrice: 20, sellingPrice: 50, stock: 25, minStock: 10, unit: 'Pcs', supplier: 'In-House Bakery' },
+    { id: 'sample_1', name: 'Fresh Cream Cake (1 kg)', category: 'IN_HOUSE', costPrice: 250, sellingPrice: 450, stock: 15, minStock: 10, unit: 'Pcs', supplier: null },
+    { id: 'sample_2', name: 'Chocolate Brownie', category: 'IN_HOUSE', costPrice: 30, sellingPrice: 80, stock: 40, minStock: 15, unit: 'Pcs', supplier: null },
+    { id: 'sample_3', name: 'Butter Croissant', category: 'IN_HOUSE', costPrice: 25, sellingPrice: 60, stock: 6, minStock: 12, unit: 'Pcs', supplier: null },
+    { id: 'sample_4', name: 'Artisanal Bread Loaf', category: 'IN_HOUSE', costPrice: 20, sellingPrice: 50, stock: 25, minStock: 10, unit: 'Pcs', supplier: null },
     { id: 'sample_5', name: 'Packaged Fruit Juice (1L)', category: 'THIRD_PARTY', costPrice: 70, sellingPrice: 110, stock: 50, minStock: 15, unit: 'Bottle', supplier: 'PepsiCo Beverages Dist.' },
     { id: 'sample_6', name: 'Organic Honey Jar (500g)', category: 'THIRD_PARTY', costPrice: 180, sellingPrice: 299, stock: 8, minStock: 10, unit: 'Jar', supplier: 'Nature Organics Co.' },
   ];
@@ -334,7 +334,10 @@
       const filtered = catalogItems.filter((item) => {
         const matchTab = tourState.inventoryTab === 'ALL' || item.category === tourState.inventoryTab;
         const q = tourState.inventorySearch.trim().toLowerCase();
-        const matchSearch = !q || item.name.toLowerCase().includes(q) || item.supplier.toLowerCase().includes(q);
+        const matchSearch =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          (item.category === 'THIRD_PARTY' && (item.supplier || '').toLowerCase().includes(q));
         return matchTab && matchSearch;
       });
 
@@ -361,7 +364,7 @@
               <div class="p-item-row">
                 <div>
                   <div class="p-item-title">${item.name}</div>
-                  <div class="p-item-meta">${item.supplier} · CP ₹${item.costPrice} / SP ₹${item.sellingPrice}</div>
+                  <div class="p-item-meta">${item.category === 'THIRD_PARTY' && item.supplier ? `${item.supplier} · ` : ''}CP ₹${item.costPrice} / SP ₹${item.sellingPrice}</div>
                   <div style="margin-top:4px;display:flex;gap:5px;flex-wrap:wrap;">
                     <span class="p-badge ${isLow ? 'amber' : 'green'}">${item.stock} ${item.unit} ${isLow ? '· Low' : ''}</span>
                     <span class="p-badge blue">+₹${item.sellingPrice - item.costPrice} margin</span>
@@ -984,4 +987,605 @@
 
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ------------------------------------------------------------------------
+     7. Windows Desktop Showcase (4 Interactive Screen Samples)
+     ------------------------------------------------------------------------ */
+  const desktopWindow = document.getElementById('desktopWindow');
+  const desktopViewport = document.getElementById('desktopViewport');
+  const desktopTabs = document.querySelectorAll('.desktop-tab');
+  const winTitleIcon = document.getElementById('winTitleIcon');
+  const winTitleText = document.getElementById('winTitleText');
+  const winModePill = document.getElementById('winModePill');
+  const desktopThemeToggle = document.getElementById('desktopThemeToggle');
+  const desktopThemeIcon = document.getElementById('desktopThemeIcon');
+  const desktopThemeText = document.getElementById('desktopThemeText');
+
+  const deskState = {
+    screen: 'admin-dashboard',
+    dashRange: 'This Month',
+    invCat: 'ALL',
+    invSearch: '',
+    posCart: { sample_1: 2, sample_2: 4, sample_6: 1 },
+    outletCart: { sample_1: 1, sample_2: 3 },
+    outletStock: { sample_1: 14, sample_2: 38, sample_3: 9, sample_5: 42 },
+    outletDiscMode: 'BILLWISE',
+    outletDiscPreset: 'PCT10', // NONE | PCT10 | FLAT50
+    outletNotice: '',
+  };
+
+  const renderDesktopAdminSidebar = (activeNav) => `
+    <aside class="d-sidebar">
+      <div>
+        <div class="d-brand">
+          <img src="./assets/icon-admin.png" alt="" />
+          <div>
+            <div class="d-brand-title">Deal<span style="color:var(--w-accent);">It</span></div>
+            <div class="d-brand-sub">Desktop Software</div>
+          </div>
+        </div>
+        <div class="d-company-pill">
+          <div class="d-avatar">AB</div>
+          <div>
+            <div class="d-cname">Artisan Bakehouse</div>
+            <div class="d-ccode">PORTAL-BAKE01</div>
+          </div>
+        </div>
+        <div class="d-storage-chip">
+          <span>●</span>
+          <span>${activeNav === 'admin-pos' ? 'Offline CSV Active' : 'Firebase RTDB Synced'}</span>
+        </div>
+        <nav class="d-nav">
+          <button type="button" class="d-nav-btn ${activeNav === 'admin-dashboard' ? 'active' : ''}" data-dnav="admin-dashboard">📊 Dashboard</button>
+          <button type="button" class="d-nav-btn ${activeNav === 'admin-inventory' ? 'active' : ''}" data-dnav="admin-inventory">📦 Inventory</button>
+          <button type="button" class="d-nav-btn ${activeNav === 'admin-pos' ? 'active' : ''}" data-dnav="admin-pos">🧾 POS &amp; Billings</button>
+          <button type="button" class="d-nav-btn" data-dnav="outlets-pos">🏪 Switch to Outlets.exe ↗</button>
+        </nav>
+      </div>
+      <div class="d-sidebar-foot">
+        <div><strong>Windows 11 Standalone</strong></div>
+        <div>PhonePe QR License · Active</div>
+      </div>
+    </aside>
+  `;
+
+  function syncDesktopTabHighlight() {
+    desktopTabs.forEach((btn) => {
+      const active = btn.getAttribute('data-dscreen') === deskState.screen;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  function renderDesktopShowcase() {
+    if (!desktopWindow || !desktopViewport) return;
+    syncDesktopTabHighlight();
+
+    const isOutlets = deskState.screen === 'outlets-pos';
+    desktopWindow.setAttribute('data-win-accent', isOutlets ? 'purple' : 'amber');
+    if (winTitleIcon) winTitleIcon.src = isOutlets ? './assets/icon-outlet.png' : './assets/icon-admin.png';
+    if (winTitleText) {
+      winTitleText.textContent = isOutlets
+        ? 'Deal It Outlets — Branch Outlet Sales POS Counter'
+        : 'Deal It — Desktop Stock Inventory, POS & Multi-Outlet Suite';
+    }
+    if (winModePill) {
+      winModePill.textContent = isOutlets ? 'Deal It Outlets.exe · Royal Purple' : 'Deal It.exe · Executive Amber';
+    }
+
+    if (deskState.screen === 'admin-dashboard') {
+      const d = dashboardData[deskState.dashRange];
+      const ranges = ['Today', 'This Week', 'This Month', 'All Time'];
+      desktopViewport.innerHTML = `
+        <div class="d-shell">
+          ${renderDesktopAdminSidebar('admin-dashboard')}
+          <div class="d-main">
+            <div class="d-topbar">
+              <div>
+                <h3>Dashboard Overview</h3>
+                <p>Real-time stock valuation, revenue &amp; profit margins</p>
+              </div>
+              <div class="d-topbar-right">
+                <span class="d-badge neutral">ID: PORTAL-BAKE01</span>
+                <span class="d-badge profit">● Live Synced</span>
+              </div>
+            </div>
+            <div class="d-workspace">
+              <div class="d-toolbar">
+                <div class="d-chip-bar">
+                  ${ranges.map((r) => `<button type="button" class="d-chip ${deskState.dashRange === r ? 'active' : ''}" data-ddash="${r}">${r}</button>`).join('')}
+                </div>
+                <span style="font-size:0.72rem;color:var(--w-muted);">Showing <strong>${deskState.dashRange}</strong> performance</span>
+              </div>
+
+              <div class="d-kpi-grid">
+                <div class="d-kpi">
+                  <div class="d-kpi-label">Central Stock Value</div>
+                  <div class="d-kpi-val">${formatINR(d.stockVal)}</div>
+                  <div class="d-kpi-sub">${d.itemsCount} units in warehouse</div>
+                </div>
+                <div class="d-kpi">
+                  <div class="d-kpi-label">Sales Revenue</div>
+                  <div class="d-kpi-val">${formatINR(d.revenue)}</div>
+                  <div class="d-kpi-sub">${d.txns} bills logged</div>
+                </div>
+                <div class="d-kpi profit">
+                  <div class="d-kpi-label">Net Profit</div>
+                  <div class="d-kpi-val">${formatINR(d.profit)}</div>
+                  <div class="d-kpi-sub">Gross profit margin</div>
+                </div>
+                <div class="d-kpi loss">
+                  <div class="d-kpi-label">Net Loss</div>
+                  <div class="d-kpi-val">${formatINR(d.loss)}</div>
+                  <div class="d-kpi-sub">Zero deficit</div>
+                </div>
+              </div>
+
+              <div class="d-two-col">
+                <div class="d-card">
+                  <div class="d-card-head">
+                    <div>
+                      <div class="d-card-title">Time-wise Performance</div>
+                      <div class="d-card-sub">Sales Revenue vs Profit Margins</div>
+                    </div>
+                    <div style="display:flex;gap:10px;font-size:0.7rem;color:var(--w-muted);">
+                      <span><strong style="color:var(--w-accent);">■</strong> Sales</span>
+                      <span><strong style="color:var(--w-profit);">■</strong> Profit</span>
+                    </div>
+                  </div>
+                  <div class="d-chart-bars">
+                    ${d.bars.map((b) => `
+                      <div class="d-bar-col">
+                        <div class="d-bar-pair">
+                          <div class="d-bar-sales" style="height:${b.sales}%"></div>
+                          <div class="d-bar-profit" style="height:${b.profit}%"></div>
+                        </div>
+                        <span class="d-bar-lbl">${b.label}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="d-card">
+                  <div class="d-card-head">
+                    <div>
+                      <div class="d-card-title">Low Stock Alerts (2)</div>
+                      <div class="d-card-sub">Items below threshold</div>
+                    </div>
+                    <span class="d-badge warn">Action Needed</span>
+                  </div>
+                  <div class="d-low-list">
+                    <div class="d-low-row">
+                      <div>
+                        <strong>Butter Croissant</strong>
+                        <div style="font-size:0.68rem;color:var(--w-warn);font-weight:700;">6 Pcs left (Limit: 12)</div>
+                      </div>
+                      <button type="button" class="d-chip active" data-dnav="admin-inventory">Restock</button>
+                    </div>
+                    <div class="d-low-row">
+                      <div>
+                        <strong>Organic Honey Jar (500g)</strong>
+                        <div style="font-size:0.68rem;color:var(--w-warn);font-weight:700;">8 Jar left (Limit: 10)</div>
+                      </div>
+                      <button type="button" class="d-chip active" data-dnav="admin-inventory">Restock</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (deskState.screen === 'admin-inventory') {
+      const q = deskState.invSearch.trim().toLowerCase();
+      const filtered = catalogItems.filter((it) => {
+        const mCat = deskState.invCat === 'ALL' || it.category === deskState.invCat;
+        const mSearch =
+          !q ||
+          it.name.toLowerCase().includes(q) ||
+          (it.category === 'THIRD_PARTY' && (it.supplier || '').toLowerCase().includes(q));
+        return mCat && mSearch;
+      });
+      desktopViewport.innerHTML = `
+        <div class="d-shell">
+          ${renderDesktopAdminSidebar('admin-inventory')}
+          <div class="d-main">
+            <div class="d-topbar">
+              <div>
+                <h3>Inventory &amp; Stock Management</h3>
+                <p>Supplier names appear strictly for 3rd-party procured items</p>
+              </div>
+              <div class="d-topbar-right">
+                <span class="d-badge accent">+ Add New Item</span>
+                <span class="d-badge neutral">${catalogItems.length} SKUs</span>
+              </div>
+            </div>
+            <div class="d-workspace">
+              <div class="d-toolbar">
+                <input type="text" class="d-search" id="deskInvSearch" value="${deskState.invSearch}" placeholder="Search items or 3rd-party suppliers..." />
+                <div class="d-chip-bar">
+                  <button type="button" class="d-chip ${deskState.invCat === 'ALL' ? 'active' : ''}" data-dcat="ALL">All (${catalogItems.length})</button>
+                  <button type="button" class="d-chip ${deskState.invCat === 'IN_HOUSE' ? 'active' : ''}" data-dcat="IN_HOUSE">In-House</button>
+                  <button type="button" class="d-chip ${deskState.invCat === 'THIRD_PARTY' ? 'active' : ''}" data-dcat="THIRD_PARTY">3rd Party</button>
+                </div>
+              </div>
+
+              <div class="d-table-wrap">
+                <table class="d-table">
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Category</th>
+                      <th>Cost Price</th>
+                      <th>Selling Price</th>
+                      <th>Profit Margin</th>
+                      <th>Central Stock</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${filtered.map((it) => {
+                      const profit = it.sellingPrice - it.costPrice;
+                      const pct = ((profit / it.sellingPrice) * 100).toFixed(1);
+                      const isLow = it.stock <= it.minStock;
+                      return `
+                        <tr>
+                          <td>
+                            <div style="font-weight:700;">${it.name}</div>
+                            ${it.category === 'THIRD_PARTY' && it.supplier ? `<div style="font-size:0.68rem;color:var(--w-muted);">Supplier: ${it.supplier}</div>` : ''}
+                          </td>
+                          <td>
+                            <span class="d-badge ${it.category === 'IN_HOUSE' ? 'accent' : 'neutral'}">
+                              ${it.category === 'IN_HOUSE' ? 'In-House' : '3rd Party'}
+                            </span>
+                          </td>
+                          <td>${formatINR(it.costPrice)}</td>
+                          <td><strong>${formatINR(it.sellingPrice)}</strong></td>
+                          <td style="color:var(--w-profit);font-weight:700;">+${formatINR(profit)} (${pct}%)</td>
+                          <td>
+                            <strong style="color:${isLow ? 'var(--w-warn)' : 'var(--w-text)'};">${it.stock} ${it.unit}</strong>
+                            ${isLow ? `<span class="d-badge warn" style="margin-left:5px;">LOW</span>` : ''}
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (deskState.screen === 'admin-pos') {
+      const selected = catalogItems.filter((it) => (deskState.posCart[it.id] || 0) > 0);
+      const subtotal = selected.reduce((sum, it) => sum + it.sellingPrice * deskState.posCart[it.id], 0);
+      const disc = subtotal * 0.05;
+      const gst = (subtotal - disc) * 0.05;
+      const grand = subtotal - disc + gst;
+      desktopViewport.innerHTML = `
+        <div class="d-shell">
+          ${renderDesktopAdminSidebar('admin-pos')}
+          <div class="d-main">
+            <div class="d-topbar">
+              <div>
+                <h3>Point of Sale &amp; GST Billings</h3>
+                <p>Private Shop 100% Offline CSV terminal with instant A4 Tax Invoice PDFs</p>
+              </div>
+              <div class="d-topbar-right">
+                <span class="d-badge profit">● 100% Offline CSV</span>
+              </div>
+            </div>
+            <div class="d-workspace">
+              <div class="d-pos-split">
+                <div class="d-pos-grid">
+                  ${catalogItems.slice(0, 6).map((it) => {
+                    const qty = deskState.posCart[it.id] || 0;
+                    return `
+                      <div class="d-pos-item ${qty > 0 ? 'in-cart' : ''}">
+                        <div>
+                          <div style="font-weight:800;font-size:0.8rem;">${it.name}</div>
+                          <div style="font-size:0.72rem;color:var(--w-muted);margin-top:2px;">${formatINR(it.sellingPrice)} / ${it.unit}</div>
+                        </div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;">
+                          <span class="d-badge ${it.stock <= it.minStock ? 'warn' : 'neutral'}">Stock: ${it.stock}</span>
+                          <div class="d-stepper">
+                            <button type="button" class="d-step-btn" data-dpos-dec="${it.id}" ${qty <= 0 ? 'disabled' : ''}>−</button>
+                            <strong style="min-width:16px;text-align:center;font-size:0.78rem;">${qty}</strong>
+                            <button type="button" class="d-step-btn plus" data-dpos-inc="${it.id}" ${qty >= it.stock ? 'disabled' : ''}>+</button>
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+
+                <div class="d-card">
+                  <div class="d-card-head">
+                    <div>
+                      <div class="d-card-title">Customer Bill &amp; GST Checkout</div>
+                      <div class="d-card-sub">Enterprise GSTIN · 5% Off · 5% GST</div>
+                    </div>
+                  </div>
+                  <div class="d-cart-lines">
+                    ${selected.length === 0
+                      ? `<div style="text-align:center;padding:16px 0;color:var(--w-muted);font-size:0.76rem;">Tap + on products to build a bill.</div>`
+                      : selected.map((it) => `
+                        <div class="d-cart-line">
+                          <span><strong>${it.name}</strong> ×${deskState.posCart[it.id]}</span>
+                          <strong>${formatINR(it.sellingPrice * deskState.posCart[it.id])}</strong>
+                        </div>
+                      `).join('')}
+                  </div>
+                  <div class="d-sum-box">
+                    <div class="d-sum-row"><span style="color:var(--w-muted);">Subtotal</span><strong>${formatINR(subtotal, 2)}</strong></div>
+                    <div class="d-sum-row" style="color:var(--w-profit);"><span>Discount (5%)</span><strong>−${formatINR(disc, 2)}</strong></div>
+                    <div class="d-sum-row"><span style="color:var(--w-muted);">GST (5%)</span><span>+${formatINR(gst, 2)}</span></div>
+                    <div class="d-sum-total"><span>Net Payable</span><span style="color:var(--w-accent);">${formatINR(grand, 2)}</span></div>
+                  </div>
+                  <button type="button" class="d-cta-btn" id="deskPreviewPdfBtn" ${selected.length === 0 ? 'disabled' : ''}>
+                    🖨️ Complete &amp; Preview A4 GST PDF
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (deskState.screen === 'outlets-pos') {
+      const outletProducts = catalogItems.filter((it) => deskState.outletStock[it.id] !== undefined);
+      const selected = outletProducts.filter((it) => (deskState.outletCart[it.id] || 0) > 0);
+      const totalUnits = selected.reduce((sum, it) => sum + deskState.outletCart[it.id], 0);
+      const subtotal = selected.reduce((sum, it) => sum + it.sellingPrice * deskState.outletCart[it.id], 0);
+
+      let discVal = 0;
+      if (deskState.outletDiscPreset === 'PCT10') {
+        discVal = Math.round(subtotal * 10) / 100;
+      } else if (deskState.outletDiscPreset === 'FLAT50') {
+        discVal = deskState.outletDiscMode === 'ITEMWISE' ? Math.min(subtotal, totalUnits * 20) : Math.min(subtotal, 50);
+      }
+      const payable = Math.max(0, subtotal - discVal);
+
+      desktopViewport.innerHTML = `
+        <div style="display:flex;flex-direction:column;min-height:540px;">
+          <div class="d-outlet-topbar">
+            <div class="d-outlet-pill">
+              <img src="./assets/icon-outlet.png" alt="" />
+              <div>
+                <div style="font-weight:800;font-size:0.86rem;line-height:1.15;">Park Street Flagship</div>
+                <div style="font-size:0.68rem;opacity:0.85;">Company ID: PORTAL-BAKE01</div>
+              </div>
+            </div>
+            <div class="d-topbar-right">
+              <span class="d-badge profit">● Firebase Cloud Synced</span>
+              <span class="d-badge accent">Sales POS</span>
+            </div>
+          </div>
+
+          <div class="d-workspace" style="flex:1;">
+            ${deskState.outletNotice ? `<div style="padding:9px 12px;border-radius:10px;background:var(--w-profit-soft);color:var(--w-profit);font-size:0.78rem;font-weight:700;">✓ ${deskState.outletNotice}</div>` : ''}
+            <div class="d-pos-split">
+              <div class="d-pos-grid">
+                ${outletProducts.map((it) => {
+                  const avail = deskState.outletStock[it.id] || 0;
+                  const qty = deskState.outletCart[it.id] || 0;
+                  const isLow = avail > 0 && avail <= 10;
+                  return `
+                    <div class="d-pos-item ${qty > 0 ? 'in-cart' : ''}">
+                      <div>
+                        <div style="font-weight:800;font-size:0.82rem;">${it.name}</div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px;">
+                          <span style="font-weight:800;font-size:0.76rem;color:var(--w-accent);">${formatINR(it.sellingPrice)} / ${it.unit}</span>
+                          <span class="d-badge ${avail === 0 ? 'loss' : isLow ? 'warn' : 'profit'}">
+                            ${avail === 0 ? 'Out of Stock' : isLow ? `Low: ${avail}` : `Stock: ${avail}`}
+                          </span>
+                        </div>
+                      </div>
+                      <div style="display:flex;align-items:center;justify-content:space-between;padding-top:6px;border-top:1px dashed var(--w-border);">
+                        <span style="font-size:0.7rem;color:var(--w-muted);">${qty > 0 ? `Line: ${formatINR(it.sellingPrice * qty)}` : 'Tap + to sell'}</span>
+                        <div class="d-stepper">
+                          <button type="button" class="d-step-btn" data-dout-dec="${it.id}" ${qty <= 0 ? 'disabled' : ''}>−</button>
+                          <strong style="min-width:16px;text-align:center;font-size:0.78rem;">${qty}</strong>
+                          <button type="button" class="d-step-btn plus" data-dout-inc="${it.id}" ${qty >= avail ? 'disabled' : ''}>+</button>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="d-card">
+                <div class="d-card-head">
+                  <div>
+                    <div class="d-card-title">🛒 Current Bill (${totalUnits} items)</div>
+                    <div class="d-card-sub">Royal Purple Branch POS Counter</div>
+                  </div>
+                </div>
+
+                <div class="d-cart-lines">
+                  ${selected.length === 0
+                    ? `<div style="text-align:center;padding:14px 0;color:var(--w-muted);font-size:0.76rem;">Add allotted branch items to bill a customer.</div>`
+                    : selected.map((it) => `
+                      <div class="d-cart-line">
+                        <span><strong>${it.name}</strong> ×${deskState.outletCart[it.id]}</span>
+                        <strong>${formatINR(it.sellingPrice * deskState.outletCart[it.id])}</strong>
+                      </div>
+                    `).join('')}
+                </div>
+
+                <div style="font-size:0.7rem;font-weight:800;margin-bottom:6px;">Apply Discount Type</div>
+                <div class="d-disc-chips">
+                  <button type="button" class="d-disc-chip ${deskState.outletDiscMode === 'BILLWISE' ? 'active' : ''}" data-dout-mode="BILLWISE">Billwise OFF</button>
+                  <button type="button" class="d-disc-chip ${deskState.outletDiscMode === 'ITEMWISE' ? 'active' : ''}" data-dout-mode="ITEMWISE">Itemwise OFF</button>
+                </div>
+                <div class="d-chip-bar" style="margin-bottom:10px;">
+                  <button type="button" class="d-chip ${deskState.outletDiscPreset === 'NONE' ? 'active' : ''}" data-dout-preset="NONE">No Discount</button>
+                  <button type="button" class="d-chip ${deskState.outletDiscPreset === 'PCT10' ? 'active' : ''}" data-dout-preset="PCT10">10% Off</button>
+                  <button type="button" class="d-chip ${deskState.outletDiscPreset === 'FLAT50' ? 'active' : ''}" data-dout-preset="FLAT50">${deskState.outletDiscMode === 'ITEMWISE' ? '₹20/unit Off' : 'Flat ₹50 Off'}</button>
+                </div>
+
+                <div class="d-sum-box">
+                  <div class="d-sum-row"><span style="color:var(--w-muted);">Subtotal</span><strong>${formatINR(subtotal, 2)}</strong></div>
+                  ${discVal > 0 ? `<div class="d-sum-row" style="color:var(--w-profit);"><span>Discount (${deskState.outletDiscMode === 'ITEMWISE' ? 'Itemwise' : 'Billwise'})</span><strong>−${formatINR(discVal, 2)}</strong></div>` : ''}
+                  <div class="d-sum-total"><span>Total Payable</span><span style="color:var(--w-accent);">${formatINR(payable, 2)}</span></div>
+                </div>
+
+                <button type="button" class="d-cta-btn" id="deskOutletCheckoutBtn" ${totalUnits === 0 ? 'disabled' : ''}>
+                  Complete Sale &amp; Sync (${formatINR(payable, 2)})
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Bind interactive events inside Desktop Viewport
+    desktopViewport.querySelectorAll('[data-dnav]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        deskState.screen = btn.getAttribute('data-dnav');
+        deskState.outletNotice = '';
+        renderDesktopShowcase();
+      });
+    });
+
+    desktopViewport.querySelectorAll('[data-ddash]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        deskState.dashRange = btn.getAttribute('data-ddash');
+        renderDesktopShowcase();
+      });
+    });
+
+    desktopViewport.querySelectorAll('[data-dcat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        deskState.invCat = btn.getAttribute('data-dcat');
+        renderDesktopShowcase();
+      });
+    });
+
+    const dInvSearch = document.getElementById('deskInvSearch');
+    dInvSearch?.addEventListener('input', (e) => {
+      const pos = e.target.selectionStart;
+      deskState.invSearch = e.target.value;
+      renderDesktopShowcase();
+      const ref = document.getElementById('deskInvSearch');
+      if (ref) {
+        ref.focus();
+        ref.setSelectionRange(pos, pos);
+      }
+    });
+
+    desktopViewport.querySelectorAll('[data-dpos-inc]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-dpos-inc');
+        const it = catalogItems.find((x) => x.id === id);
+        if (it && (deskState.posCart[id] || 0) < it.stock) {
+          deskState.posCart[id] = (deskState.posCart[id] || 0) + 1;
+          renderDesktopShowcase();
+        }
+      });
+    });
+    desktopViewport.querySelectorAll('[data-dpos-dec]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-dpos-dec');
+        const cur = deskState.posCart[id] || 0;
+        if (cur <= 1) delete deskState.posCart[id];
+        else deskState.posCart[id] = cur - 1;
+        renderDesktopShowcase();
+      });
+    });
+
+    document.getElementById('deskPreviewPdfBtn')?.addEventListener('click', () => {
+      tourState.posCart = { ...deskState.posCart };
+      syncPdfModalFromPosCart();
+      openModal('pdfModal');
+    });
+
+    desktopViewport.querySelectorAll('[data-dout-inc]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-dout-inc');
+        const avail = deskState.outletStock[id] || 0;
+        if ((deskState.outletCart[id] || 0) < avail) {
+          deskState.outletCart[id] = (deskState.outletCart[id] || 0) + 1;
+          deskState.outletNotice = '';
+          renderDesktopShowcase();
+        }
+      });
+    });
+    desktopViewport.querySelectorAll('[data-dout-dec]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-dout-dec');
+        const cur = deskState.outletCart[id] || 0;
+        if (cur <= 1) delete deskState.outletCart[id];
+        else deskState.outletCart[id] = cur - 1;
+        deskState.outletNotice = '';
+        renderDesktopShowcase();
+      });
+    });
+    desktopViewport.querySelectorAll('[data-dout-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        deskState.outletDiscMode = btn.getAttribute('data-dout-mode');
+        renderDesktopShowcase();
+      });
+    });
+    desktopViewport.querySelectorAll('[data-dout-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        deskState.outletDiscPreset = btn.getAttribute('data-dout-preset');
+        renderDesktopShowcase();
+      });
+    });
+
+    document.getElementById('deskOutletCheckoutBtn')?.addEventListener('click', () => {
+      let totalBilled = 0;
+      let units = 0;
+      for (const [id, qty] of Object.entries(deskState.outletCart)) {
+        const it = catalogItems.find((x) => x.id === id);
+        if (!it || qty <= 0) continue;
+        deskState.outletStock[id] = Math.max(0, (deskState.outletStock[id] || 0) - qty);
+        totalBilled += it.sellingPrice * qty;
+        units += qty;
+      }
+      if (deskState.outletDiscPreset === 'PCT10') totalBilled = Math.round(totalBilled * 90) / 100;
+      else if (deskState.outletDiscPreset === 'FLAT50') {
+        totalBilled = Math.max(0, totalBilled - (deskState.outletDiscMode === 'ITEMWISE' ? units * 20 : 50));
+      }
+      deskState.outletCart = {};
+      deskState.outletNotice = `Purchase Complete! Billed ${formatINR(totalBilled, 2)} — branch stock deducted & synced to HQ.`;
+      renderDesktopShowcase();
+    });
+  }
+
+  desktopTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      deskState.screen = btn.getAttribute('data-dscreen');
+      deskState.outletNotice = '';
+      renderDesktopShowcase();
+    });
+  });
+
+  desktopThemeToggle?.addEventListener('click', () => {
+    if (!desktopWindow) return;
+    const isDark = desktopWindow.getAttribute('data-win-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    desktopWindow.setAttribute('data-win-theme', next);
+    if (desktopThemeIcon) desktopThemeIcon.textContent = next === 'dark' ? '☀️' : '🌙';
+    if (desktopThemeText) desktopThemeText.textContent = next === 'dark' ? 'Desktop Light Mode' : 'Desktop Dark Mode';
+  });
+
+  renderDesktopShowcase();
+
+  /* ------------------------------------------------------------------------
+     8. Download Platform Filter Tabs (All / Windows .exe / Android .apk)
+     ------------------------------------------------------------------------ */
+  const dlPlatformTabs = document.querySelectorAll('.dl-ptab');
+  const dlCards = document.querySelectorAll('.dl-card[data-platform]');
+
+  dlPlatformTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-dl-platform');
+      dlPlatformTabs.forEach((t) => t.classList.toggle('active', t === tab));
+      dlCards.forEach((card) => {
+        const plat = card.getAttribute('data-platform');
+        card.classList.toggle('hidden', target !== 'all' && plat !== target);
+      });
+    });
+  });
 })();
