@@ -240,7 +240,7 @@
     const isOutletApp = screen === 'outletapp';
 
     tourPhone.setAttribute('data-app-accent', isOutletApp ? 'purple' : 'amber');
-    if (stageAppIcon) stageAppIcon.src = isOutletApp ? './assets/icon-outlet.png' : './assets/icon-admin.png';
+    if (stageAppIcon) stageAppIcon.src = isOutletApp ? './assets/icon-outlet.png?v=2' : './assets/icon-admin.png?v=2';
     if (stageAppLabel) stageAppLabel.textContent = isOutletApp ? 'Deal It Outlet Sales · Royal Purple' : 'Deal It Admin · Executive Amber';
 
     if (screen === 'dashboard') {
@@ -1018,7 +1018,7 @@
     <aside class="d-sidebar">
       <div>
         <div class="d-brand">
-          <img src="./assets/icon-admin.png" alt="" />
+          <img src="./assets/icon-admin.png?v=2" alt="" />
           <div>
             <div class="d-brand-title">Deal<span style="color:var(--w-accent);">It</span></div>
             <div class="d-brand-sub">Desktop Software</div>
@@ -1063,7 +1063,7 @@
 
     const isOutlets = deskState.screen === 'outlets-pos';
     desktopWindow.setAttribute('data-win-accent', isOutlets ? 'purple' : 'amber');
-    if (winTitleIcon) winTitleIcon.src = isOutlets ? './assets/icon-outlet.png' : './assets/icon-admin.png';
+    if (winTitleIcon) winTitleIcon.src = isOutlets ? './assets/icon-outlet.png?v=2' : './assets/icon-admin.png?v=2';
     if (winTitleText) {
       winTitleText.textContent = isOutlets
         ? 'Deal It Outlets — Branch Outlet Sales POS Counter'
@@ -1348,7 +1348,7 @@
         <div style="display:flex;flex-direction:column;min-height:540px;">
           <div class="d-outlet-topbar">
             <div class="d-outlet-pill">
-              <img src="./assets/icon-outlet.png" alt="" />
+              <img src="./assets/icon-outlet.png?v=2" alt="" />
               <div>
                 <div style="font-weight:800;font-size:0.86rem;line-height:1.15;">Park Street Flagship</div>
                 <div style="font-size:0.68rem;opacity:0.85;">Company ID: PORTAL-BAKE01</div>
