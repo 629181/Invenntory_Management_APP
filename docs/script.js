@@ -1002,7 +1002,7 @@
   const desktopThemeText = document.getElementById('desktopThemeText');
 
   const deskState = {
-    screen: 'admin-dashboard',
+    screen: 'admin-enterprise-billings',
     dashRange: 'This Month',
     invCat: 'ALL',
     invSearch: '',
@@ -1012,16 +1012,313 @@
     outletDiscMode: 'BILLWISE',
     outletDiscPreset: 'PCT10', // NONE | PCT10 | FLAT50
     outletNotice: '',
+    entFilter: 'ALL',
+    entFuFilter: 'ALL',
+    entNotice: '',
+    entSeq: 4,
+    entBills: [
+      {
+        id: 'eb_demo_1',
+        invoiceNumber: 'ENT-2026-0001',
+        businessModel: 'Wholesale & Distribution',
+        companyName: 'Apex Distributors Pvt. Ltd.',
+        contactPerson: 'Subhajit Bose',
+        contactPhone: '+91 98300 12345',
+        contactEmail: 'accounts@apexdist.in',
+        companyAddress: '14 Brabourne Road, Kolkata - 700001',
+        shippingAddress: 'Apex Central Warehouse, Dankuni, WB',
+        partyGstin: '19AABCA8492K1Z5',
+        partyPan: 'AABCA8492K',
+        placeOfSupply: 'West Bengal (19)',
+        poNumber: 'PO-APEX-109',
+        ewayBillNo: 'EWB-3819204412',
+        billingDate: '2026-12-01',
+        creditDays: 0,
+        dueDate: '2026-12-01',
+        supplyType: 'INTRA_STATE',
+        subtotal: 24000,
+        gstAmount: 4320,
+        grandTotal: 28320,
+        paidAmount: 28320,
+        dueAmount: 0,
+        urgency: 'SETTLED',
+        daysPastDue: 0,
+        ageingBucket: 'Current',
+        nextFollowUpDate: '',
+        channel: 'NEFT / RTGS',
+        remarks: 'Paid in full via NEFT (UTR9981203)',
+        ptpDate: '',
+        stockDeducted: true,
+        lineItems: [
+          { description: 'Fresh Cream Cake (1 kg)', hsnSac: '1905', qty: 40, unit: 'Pcs', rate: 450, gst: 18 },
+          { description: 'Organic Honey Jar (500g)', hsnSac: '0409', qty: 20, unit: 'Jar', rate: 300, gst: 18 },
+        ],
+      },
+      {
+        id: 'eb_demo_2',
+        invoiceNumber: 'ENT-2026-0002',
+        businessModel: 'Corporate / Institutional Supply',
+        companyName: 'Horizon Tech Parks Ltd.',
+        contactPerson: 'Neha Chatterjee',
+        contactPhone: '+91 98301 55410',
+        contactEmail: 'billing@horizontech.in',
+        companyAddress: 'Plot 22, Sector V, Salt Lake, Kolkata',
+        shippingAddress: 'Tower B Pantry Hub, Sector V, Kolkata',
+        partyGstin: '21AADCH9876K1Z1',
+        partyPan: 'AADCH9876K',
+        placeOfSupply: 'Odisha (21)',
+        poNumber: 'PO-HTP-2026-77',
+        ewayBillNo: 'EWB-4410992811',
+        billingDate: '2026-11-12',
+        creditDays: 15,
+        dueDate: '2026-11-27',
+        supplyType: 'INTER_STATE',
+        subtotal: 32000,
+        gstAmount: 5760,
+        grandTotal: 37760,
+        paidAmount: 15000,
+        dueAmount: 22760,
+        urgency: 'OVERDUE',
+        daysPastDue: 13,
+        ageingBucket: '1-15d',
+        nextFollowUpDate: 'Overdue (Call Now)',
+        channel: 'PHONE',
+        remarks: 'Accounts head confirmed balance NEFT release by Friday',
+        ptpDate: '2026-12-12',
+        stockDeducted: true,
+        lineItems: [
+          { description: 'Chocolate Brownie Gift Box', hsnSac: '1905', qty: 200, unit: 'Pcs', rate: 80, gst: 18 },
+          { description: 'Butter Croissant Bulk Pack', hsnSac: '1905', qty: 200, unit: 'Pcs', rate: 80, gst: 18 },
+        ],
+      },
+      {
+        id: 'eb_demo_3',
+        invoiceNumber: 'ENT-2026-0003',
+        businessModel: 'Pharma, Medical & FMCG',
+        companyName: 'Bengal Fresh Mart Chain',
+        contactPerson: 'Arindam Sen',
+        contactPhone: '+91 98744 61022',
+        contactEmail: 'ap@bengalfresh.co.in',
+        companyAddress: '88 Rashbehari Ave, Kolkata - 700026',
+        shippingAddress: 'Same as Billing Address',
+        partyGstin: '19AABCB4512M1Z9',
+        partyPan: 'AABCB4512M',
+        placeOfSupply: 'West Bengal (19)',
+        poNumber: 'PO-BFM-408',
+        ewayBillNo: '',
+        billingDate: '2026-11-25',
+        creditDays: 15,
+        dueDate: 'Today',
+        supplyType: 'INTRA_STATE',
+        subtotal: 18500,
+        gstAmount: 3330,
+        grandTotal: 21830,
+        paidAmount: 0,
+        dueAmount: 21830,
+        urgency: 'DUE_TODAY',
+        daysPastDue: 0,
+        ageingBucket: 'Current',
+        nextFollowUpDate: 'Today @ 04:00 PM',
+        channel: 'WHATSAPP',
+        remarks: 'WhatsApp invoice reminder sent with A4 GST PDF attached',
+        ptpDate: '',
+        stockDeducted: true,
+        lineItems: [
+          { description: 'Fruit Juice (1L) Carton', hsnSac: '2009', qty: 100, unit: 'Bottle', rate: 110, gst: 18 },
+          { description: 'Mineral Water 1L Case', hsnSac: '2201', qty: 150, unit: 'Bottle', rate: 50, gst: 18 },
+        ],
+      },
+    ],
+    entDraft: {
+      companyName: 'Eastern Retail Distributors',
+      partyGstin: '19AAECE4120N1Z3',
+      businessModel: 'Wholesale & Distribution',
+      supplyType: 'INTRA_STATE',
+      paidPct: 50,
+      lines: [
+        { itemId: 'sample_1', name: 'Fresh Cream Cake (1 kg)', qty: 2, unit: 'Pcs', rate: 450, gst: 18 },
+      ],
+    },
   };
 
-  const renderDesktopAdminSidebar = (activeNav) => `
+  function _inrWordsSim(amount) {
+    const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+    const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+    const b100 = (n) => (n < 20 ? ones[n] : `${tens[Math.floor(n / 10)]}${n % 10 ? ' ' + ones[n % 10] : ''}`);
+    const b1000 = (n) => (n < 100 ? b100(n) : `${ones[Math.floor(n / 100)]} Hundred${n % 100 ? ' and ' + b100(n % 100) : ''}`);
+    const r = Math.round(Math.abs(Number(amount || 0)));
+    if (!r) return 'INR Zero Only';
+    const parts = [];
+    const cr = Math.floor(r / 10000000);
+    let rem = r % 10000000;
+    const lk = Math.floor(rem / 100000);
+    rem %= 100000;
+    const th = Math.floor(rem / 1000);
+    rem %= 1000;
+    if (cr) parts.push(`${b1000(cr)} Crore`);
+    if (lk) parts.push(`${b100(lk)} Lakh`);
+    if (th) parts.push(`${b100(th)} Thousand`);
+    if (rem) parts.push(b1000(rem));
+    return `INR ${parts.join(' ')} Only`;
+  }
+
+  function openEnterprisePdfModal(bill) {
+    const sheet = document.getElementById('enterprisePdfSheet');
+    if (!sheet) return;
+    const b = bill || deskState.entBills[1] || deskState.entBills[0];
+    const isPaid = b.dueAmount <= 0;
+    const statusCls = isPaid ? 'paid' : b.paidAmount > 0 ? 'partial' : 'unpaid';
+    const statusTxt = isPaid ? 'STATUS: PAID IN FULL' : b.paidAmount > 0 ? 'STATUS: PARTIAL PAID' : 'STATUS: PAYMENT DUE';
+    const isInter = b.supplyType === 'INTER_STATE';
+    const cgst = isInter ? 0 : b.gstAmount / 2;
+    const sgst = isInter ? 0 : b.gstAmount - cgst;
+    const igst = isInter ? b.gstAmount : 0;
+
+    sheet.innerHTML = `
+      <div class="epdf-banner">
+        <div>
+          <div style="font-size:1.15rem;font-weight:800;color:#ffffff;">Artisan Bakehouse Pvt. Ltd.</div>
+          <div style="font-size:0.74rem;color:#cbd5e1;margin-top:2px;">Wholesale &amp; Gourmet Supply · Portal ID: PORTAL-BAKE01</div>
+          <div style="font-size:0.74rem;color:#e2e8f0;">GSTIN: 19AABCA8492K1Z5 · Tel: +91 98300 41290</div>
+          <div style="font-size:0.7rem;color:#94a3b8;">42 Park Street, Kolkata, West Bengal 700016</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:1.05rem;font-weight:800;color:#fbbf24;letter-spacing:0.03em;">ENTERPRISE TAX INVOICE</div>
+          <div style="font-size:0.74rem;color:#cbd5e1;">${b.businessModel}</div>
+          <span class="epdf-status-pill ${statusCls}">${statusTxt}</span>
+        </div>
+      </div>
+
+      <div style="padding:14px 18px 18px;">
+        <div class="epdf-meta-grid">
+          <div class="epdf-meta-cell"><span>Invoice No.</span><strong style="color:#b45309;">${b.invoiceNumber}</strong></div>
+          <div class="epdf-meta-cell"><span>Billing Date</span><strong>${b.billingDate}</strong></div>
+          <div class="epdf-meta-cell"><span>Credit Terms</span><strong>${b.creditDays > 0 ? `Net ${b.creditDays} Days` : 'Due on Receipt'}</strong></div>
+          <div class="epdf-meta-cell"><span>Payment Due Date</span><strong style="color:${isPaid ? '#059669' : '#dc2626'};">${b.dueDate}</strong></div>
+          <div class="epdf-meta-cell"><span>Place of Supply</span><strong>${b.placeOfSupply || 'West Bengal (19)'}</strong></div>
+          <div class="epdf-meta-cell"><span>P.O. Number</span><strong>${b.poNumber || '-'}</strong></div>
+          <div class="epdf-meta-cell"><span>E-Way Bill Ref</span><strong>${b.ewayBillNo || '-'}</strong></div>
+          <div class="epdf-meta-cell"><span>GST Supply Type</span><strong>${isInter ? 'Inter-State (IGST)' : 'Intra-State (CGST+SGST)'}</strong></div>
+        </div>
+
+        <div class="epdf-party-split">
+          <div class="epdf-party-box">
+            <div class="epdf-party-head">Billed To (Sundry Debtor / Buyer)</div>
+            <div class="epdf-party-body">
+              <div style="font-weight:800;color:#0f172a;font-size:0.84rem;">${b.companyName}</div>
+              ${b.contactPerson ? `<div>Attn: ${b.contactPerson}</div>` : ''}
+              <div>${b.companyAddress || 'Kolkata, West Bengal'}</div>
+              <div>Ph: ${b.contactPhone || '+91 98300 00000'}${b.contactEmail ? ` · ${b.contactEmail}` : ''}</div>
+              <div style="font-weight:700;color:#0f172a;margin-top:3px;">
+                ${b.partyGstin ? `GSTIN: ${b.partyGstin}` : ''}${b.partyPan ? ` · PAN: ${b.partyPan}` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="epdf-party-box">
+            <div class="epdf-party-head">Shipped To / Dispatch Info</div>
+            <div class="epdf-party-body">
+              <div style="font-weight:700;color:#0f172a;">${b.companyName}</div>
+              <div>${b.shippingAddress || b.companyAddress || 'Same as Billing Address'}</div>
+              <div style="margin-top:4px;">Stock Linked: <strong style="color:#059669;">${b.stockDeducted ? 'Yes (Auto-Deducted)' : 'Custom Line'}</strong></div>
+              <div>Payment Channel: <strong>${b.channel || 'NEFT / RTGS'}</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <table class="pdf-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Item / Service Description</th>
+              <th>HSN/SAC</th>
+              <th>Qty</th>
+              <th>Rate (₹)</th>
+              <th>GST%</th>
+              <th>Line Total (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${(b.lineItems || []).map((li, i) => {
+              const taxable = li.qty * li.rate;
+              const tot = taxable * (1 + (li.gst || 18) / 100);
+              return `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td><strong>${li.description}</strong></td>
+                  <td>${li.hsnSac || '1905'}</td>
+                  <td>${li.qty} ${li.unit || 'Pcs'}</td>
+                  <td>${formatINR(li.rate, 2)}</td>
+                  <td>${li.gst || 18}%</td>
+                  <td><strong>${formatINR(tot, 2)}</strong></td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+
+        <div class="epdf-bottom-split">
+          <div class="epdf-words-box">
+            <div><strong style="font-size:0.65rem;color:#64748b;text-transform:uppercase;">Amount Chargeable (In Words):</strong></div>
+            <div style="font-weight:800;color:#0f172a;">${_inrWordsSim(b.grandTotal)}</div>
+            <div style="display:flex;gap:14px;padding-top:4px;border-top:1px solid #e2e8f0;">
+              <span>Paid: <strong style="color:#059669;">${formatINR(b.paidAmount, 2)}</strong></span>
+              <span>Due: <strong style="color:${isPaid ? '#059669' : '#dc2626'};">${formatINR(b.dueAmount, 2)}</strong></span>
+            </div>
+            <div class="epdf-due-strip ${isPaid ? 'paid' : 'due'}">
+              ${isPaid ? '✓ Invoice Settled in Full — No Pending Payment Due' : `Pending Due ${formatINR(b.dueAmount, 2)} · Due Date: ${b.dueDate}${b.nextFollowUpDate ? ` · Follow-Up: ${b.nextFollowUpDate}` : ''}`}
+            </div>
+            ${b.remarks ? `<div style="font-size:0.7rem;color:#475569;"><strong>Remarks:</strong> ${b.remarks}</div>` : ''}
+          </div>
+
+          <div class="pdf-summary-box" style="width:100%;">
+            <div class="pdf-sum-row"><span>Taxable Amount:</span><span>${formatINR(b.subtotal, 2)}</span></div>
+            ${isInter
+              ? `<div class="pdf-sum-row"><span>IGST (Inter-State):</span><span>+${formatINR(igst, 2)}</span></div>`
+              : `<div class="pdf-sum-row"><span>CGST (Central Tax):</span><span>+${formatINR(cgst, 2)}</span></div>
+                 <div class="pdf-sum-row"><span>SGST (State Tax):</span><span>+${formatINR(sgst, 2)}</span></div>`}
+            <div class="pdf-sum-row grand"><span>GRAND TOTAL:</span><span>${formatINR(b.grandTotal, 2)}</span></div>
+            <div class="pdf-sum-row" style="color:#059669;font-weight:700;"><span>Amount Paid:</span><span>${formatINR(b.paidAmount, 2)}</span></div>
+            <div class="pdf-sum-row" style="color:${isPaid ? '#059669' : '#dc2626'};font-weight:800;"><span>Balance Due:</span><span>${isPaid ? 'NIL (PAID)' : formatINR(b.dueAmount, 2)}</span></div>
+          </div>
+        </div>
+
+        <div class="pdf-footer-note" style="margin-top:12px;">
+          Generated via Deal It Desktop Enterprise B2B Suite · For Artisan Bakehouse Pvt. Ltd. (Authorised Signatory)
+        </div>
+      </div>
+    `;
+    openModal('enterprisePdfModal');
+  }
+
+  document.getElementById('openEntPdfSampleBtn')?.addEventListener('click', () => openEnterprisePdfModal(deskState.entBills[1] || deskState.entBills[0]));
+  document.getElementById('openEntPdfBentoBtn')?.addEventListener('click', () => openEnterprisePdfModal(deskState.entBills[1] || deskState.entBills[0]));
+
+  // Live PC clock ticker for the website's Enterprise Follow-Up Simulator (updates only text, zero flicker)
+  setInterval(() => {
+    const el = document.getElementById('deskEntLiveClock');
+    if (el) {
+      el.textContent = new Date().toLocaleString('en-IN', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+    }
+  }, 1000);
+
+  const renderDesktopAdminSidebar = (activeNav) => {
+    const pendingFuCnt = deskState.entBills.filter((b) => b.dueAmount > 0).length;
+    const isEnt = activeNav.startsWith('admin-enterprise');
+    return `
     <aside class="d-sidebar">
       <div>
         <div class="d-brand">
           <img src="./assets/icon-admin.png?v=2" alt="" />
           <div>
             <div class="d-brand-title">Deal<span style="color:var(--w-accent);">It</span></div>
-            <div class="d-brand-sub">Desktop Software</div>
+            <div class="d-brand-sub">Desktop v2.1 Enterprise</div>
           </div>
         </div>
         <div class="d-company-pill">
@@ -1033,21 +1330,26 @@
         </div>
         <div class="d-storage-chip">
           <span>●</span>
-          <span>${activeNav === 'admin-pos' ? 'Offline CSV Active' : 'Firebase RTDB Synced'}</span>
+          <span>Firebase RTDB Live Synced</span>
         </div>
         <nav class="d-nav">
           <button type="button" class="d-nav-btn ${activeNav === 'admin-dashboard' ? 'active' : ''}" data-dnav="admin-dashboard">📊 Dashboard</button>
-          <button type="button" class="d-nav-btn ${activeNav === 'admin-inventory' ? 'active' : ''}" data-dnav="admin-inventory">📦 Inventory</button>
+          <button type="button" class="d-nav-btn ${activeNav === 'admin-inventory' ? 'active' : ''}" data-dnav="admin-inventory">📦 Inventory Stock</button>
           <button type="button" class="d-nav-btn ${activeNav === 'admin-pos' ? 'active' : ''}" data-dnav="admin-pos">🧾 POS &amp; Billings</button>
+          <button type="button" class="d-nav-btn ${isEnt ? 'active' : ''}" data-dnav="admin-enterprise-billings">
+            🏢 Enterprise
+            ${pendingFuCnt > 0 ? `<span class="d-nav-pill-cnt">${pendingFuCnt}</span>` : ''}
+          </button>
           <button type="button" class="d-nav-btn" data-dnav="outlets-pos">🏪 Switch to Outlets.exe ↗</button>
         </nav>
       </div>
       <div class="d-sidebar-foot">
         <div><strong>Windows 11 Standalone</strong></div>
-        <div>PhonePe QR License · Active</div>
+        <div>Signed by Soumya Naskar</div>
       </div>
     </aside>
   `;
+  };
 
   function syncDesktopTabHighlight() {
     desktopTabs.forEach((btn) => {
@@ -1073,7 +1375,303 @@
       winModePill.textContent = isOutlets ? 'Deal It Outlets.exe · Royal Purple' : 'Deal It.exe · Executive Amber';
     }
 
-    if (deskState.screen === 'admin-dashboard') {
+    if (deskState.screen === 'admin-enterprise-billings' || deskState.screen === 'admin-enterprise-followup' || deskState.screen === 'admin-enterprise-new') {
+      const bills = deskState.entBills;
+      const followUpQueue = bills.filter((b) => b.dueAmount > 0);
+      const totalBilled = bills.reduce((s, b) => s + b.grandTotal, 0);
+      const totalPaid = bills.reduce((s, b) => s + b.paidAmount, 0);
+      const totalDue = bills.reduce((s, b) => s + b.dueAmount, 0);
+      const collRate = totalBilled > 0 ? ((totalPaid / totalBilled) * 100).toFixed(1) : '100.0';
+      const curAge = followUpQueue.filter((b) => b.ageingBucket === 'Current').reduce((s, b) => s + b.dueAmount, 0);
+      const age15 = followUpQueue.filter((b) => b.ageingBucket === '1-15d').reduce((s, b) => s + b.dueAmount, 0);
+      const liveClock = new Date().toLocaleString('en-IN', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+
+      const subHeader = `
+        <div class="d-ent-subbar">
+          <div class="d-chip-bar">
+            <button type="button" class="d-chip ${deskState.screen === 'admin-enterprise-billings' ? 'active' : ''}" data-dnav="admin-enterprise-billings">🧾 Billings (${bills.length})</button>
+            <button type="button" class="d-chip ${deskState.screen === 'admin-enterprise-followup' ? 'active' : ''}" data-dnav="admin-enterprise-followup">📞 Follow-Up (${followUpQueue.length})</button>
+            <button type="button" class="d-chip ${deskState.screen === 'admin-enterprise-new' ? 'active' : ''}" data-dnav="admin-enterprise-new">➕ New Billing + Import Stock</button>
+          </div>
+          <span class="d-clock-pill">🕒 PC Clock: <strong id="deskEntLiveClock">${liveClock}</strong></span>
+        </div>
+        ${deskState.entNotice ? `<div style="padding:8px 12px;border-radius:9px;background:var(--w-profit-soft);color:var(--w-profit);font-size:0.75rem;font-weight:700;">✓ ${deskState.entNotice}</div>` : ''}
+      `;
+
+      let innerBody = '';
+
+      if (deskState.screen === 'admin-enterprise-billings') {
+        const filtered = bills.filter((b) => {
+          if (deskState.entFilter === 'PAID') return b.dueAmount <= 0;
+          if (deskState.entFilter === 'PENDING') return b.dueAmount > 0;
+          if (deskState.entFilter === 'OVERDUE') return b.dueAmount > 0 && b.urgency === 'OVERDUE';
+          return true;
+        });
+
+        innerBody = `
+          <div class="d-kpi-grid">
+            <div class="d-kpi"><div class="d-kpi-label">Total B2B Billed</div><div class="d-kpi-val">${formatINR(totalBilled)}</div><div class="d-kpi-sub">${bills.length} enterprise bills</div></div>
+            <div class="d-kpi profit"><div class="d-kpi-label">Amount Collected</div><div class="d-kpi-val">${formatINR(totalPaid)}</div><div class="d-kpi-sub">${collRate}% collection rate</div></div>
+            <div class="d-kpi loss"><div class="d-kpi-label">Pending Due</div><div class="d-kpi-val">${formatINR(totalDue)}</div><div class="d-kpi-sub">${followUpQueue.length} in Follow-Up queue</div></div>
+            <div class="d-kpi"><div class="d-kpi-label">Settled Bills</div><div class="d-kpi-val">${bills.length - followUpQueue.length}</div><div class="d-kpi-sub">Auto-cleared from Follow-Up</div></div>
+          </div>
+
+          <div class="d-ageing-strip">
+            <strong style="color:var(--w-muted);text-transform:uppercase;font-size:0.65rem;">Receivables Ageing (Due):</strong>
+            <span class="d-age-chip">Current: ${formatINR(curAge)}</span>
+            <span class="d-age-chip ${age15 > 0 ? 'warn' : ''}">1–15d: ${formatINR(age15)}</span>
+            <span class="d-age-chip">16–30d: ₹0</span>
+            <span class="d-age-chip">31–60d: ₹0</span>
+            <div style="margin-left:auto;display:flex;gap:5px;">
+              ${['ALL', 'PAID', 'PENDING', 'OVERDUE'].map((f) => `<button type="button" class="d-chip ${deskState.entFilter === f ? 'active' : ''}" data-dent-f="${f}">${f === 'ALL' ? 'All' : f === 'PAID' ? '✓ Paid' : f === 'PENDING' ? 'Pending Due' : '⚠ Overdue'}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="d-table-wrap">
+            <table class="d-table">
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Party Company &amp; Model</th>
+                  <th>Total</th>
+                  <th>Paid / Due</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Simulate Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.map((b) => {
+                  const isPaid = b.dueAmount <= 0;
+                  return `
+                    <tr>
+                      <td>
+                        <strong style="color:var(--w-accent);">${b.invoiceNumber}</strong>
+                        <div style="font-size:0.66rem;color:var(--w-muted);">${b.billingDate} · ${b.supplyType === 'INTER_STATE' ? 'IGST' : 'CGST+SGST'}</div>
+                      </td>
+                      <td>
+                        <strong>${b.companyName}</strong>
+                        <div style="font-size:0.66rem;color:var(--w-muted);">${b.businessModel}</div>
+                      </td>
+                      <td><strong>${formatINR(b.grandTotal)}</strong></td>
+                      <td>
+                        <div style="color:var(--w-profit);font-size:0.7rem;font-weight:700;">Paid: ${formatINR(b.paidAmount)}</div>
+                        <div style="color:${isPaid ? 'var(--w-profit)' : 'var(--w-loss)'};font-size:0.7rem;font-weight:800;">Due: ${formatINR(b.dueAmount)}</div>
+                      </td>
+                      <td>
+                        <span class="d-badge ${isPaid ? 'profit' : b.urgency === 'OVERDUE' ? 'loss' : 'warn'}">
+                          ${isPaid ? '✓ PAID' : b.urgency === 'OVERDUE' ? `⚠ OVERDUE (${b.daysPastDue}d)` : '● PENDING'}
+                        </span>
+                      </td>
+                      <td style="text-align:right;white-space:nowrap;">
+                        ${!isPaid ? `<button type="button" class="d-btn-xs profit" data-dent-pay="${b.id}">₹ Settle Due</button>` : ''}
+                        <button type="button" class="d-btn-xs" data-dent-pdf="${b.id}">📄 PDF</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (deskState.screen === 'admin-enterprise-followup') {
+        const filteredFu = followUpQueue.filter((b) => {
+          if (deskState.entFuFilter === 'OVERDUE') return b.urgency === 'OVERDUE';
+          if (deskState.entFuFilter === 'DUE_TODAY') return b.urgency === 'DUE_TODAY';
+          return true;
+        });
+
+        innerBody = `
+          <div class="d-toolbar">
+            <div class="d-chip-bar">
+              <button type="button" class="d-chip ${deskState.entFuFilter === 'ALL' ? 'active' : ''}" data-dent-fuf="ALL">All Pending (${followUpQueue.length})</button>
+              <button type="button" class="d-chip ${deskState.entFuFilter === 'OVERDUE' ? 'active' : ''}" data-dent-fuf="OVERDUE">🔴 Overdue (${followUpQueue.filter((b) => b.urgency === 'OVERDUE').length})</button>
+              <button type="button" class="d-chip ${deskState.entFuFilter === 'DUE_TODAY' ? 'active' : ''}" data-dent-fuf="DUE_TODAY">🟠 Due Today (${followUpQueue.filter((b) => b.urgency === 'DUE_TODAY').length})</button>
+            </div>
+            <span style="font-size:0.7rem;color:var(--w-muted);">Paid bills are <strong>automatically excluded</strong> from Follow-Up</span>
+          </div>
+
+          ${filteredFu.length === 0
+            ? `<div class="d-card" style="text-align:center;padding:28px;">
+                 <strong style="color:var(--w-profit);font-size:0.95rem;">✓ All Receivables Settled!</strong>
+                 <div style="font-size:0.78rem;color:var(--w-muted);margin-top:6px;">No pending bills remain in Follow-Up. Create a credit invoice in <strong>New Billing + Import Stock</strong> to test stacking it here again.</div>
+               </div>`
+            : `
+          <div class="d-table-wrap">
+            <table class="d-table">
+              <thead>
+                <tr>
+                  <th>Urgency</th>
+                  <th>Client &amp; Invoice</th>
+                  <th>Due Amount</th>
+                  <th>Next Follow-Up &amp; Remarks</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredFu.map((b) => `
+                  <tr>
+                    <td>
+                      <span class="d-badge ${b.urgency === 'OVERDUE' ? 'loss' : 'warn'}">
+                        ${b.urgency === 'OVERDUE' ? `OVERDUE · ${b.daysPastDue}d` : 'DUE TODAY'}
+                      </span>
+                    </td>
+                    <td>
+                      <strong>${b.companyName}</strong>
+                      <div style="font-size:0.68rem;color:var(--w-muted);">${b.invoiceNumber} · ${b.contactPhone}</div>
+                    </td>
+                    <td>
+                      <strong style="color:var(--w-loss);">${formatINR(b.dueAmount)}</strong>
+                      <div style="font-size:0.66rem;color:var(--w-muted);">of ${formatINR(b.grandTotal)}</div>
+                    </td>
+                    <td style="max-width:210px;">
+                      <div style="font-size:0.7rem;font-weight:700;">${b.channel} · ${b.nextFollowUpDate || b.dueDate}</div>
+                      <div style="font-size:0.68rem;color:var(--w-muted);">${b.remarks}</div>
+                    </td>
+                    <td style="text-align:right;white-space:nowrap;">
+                      <button type="button" class="d-btn-xs primary" data-dent-log="${b.id}">📞 Log Call</button>
+                      <button type="button" class="d-btn-xs profit" data-dent-pay="${b.id}">₹ Settle</button>
+                      <button type="button" class="d-btn-xs" data-dent-pdf="${b.id}">📄 PDF</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          `}
+        `;
+      } else {
+        // admin-enterprise-new: Interactive New Billing + Import from Stock Auto-Deduction Simulator!
+        const dr = deskState.entDraft;
+        const sub = dr.lines.reduce((s, l) => s + l.qty * l.rate, 0);
+        const tax = Math.round(sub * 0.18 * 100) / 100;
+        const grand = Math.round((sub + tax) * 100) / 100;
+        const paid = Math.round(grand * (dr.paidPct / 100) * 100) / 100;
+        const due = Math.max(0, Math.round((grand - paid) * 100) / 100);
+
+        innerBody = `
+          <div class="d-ent-builder-grid">
+            <div class="d-card">
+              <div class="d-card-head" style="margin-bottom:8px;">
+                <div>
+                  <div class="d-card-title">New Enterprise B2B Invoice Voucher</div>
+                  <div class="d-card-sub">Imported items auto-deduct from your Inventory Stock when saved</div>
+                </div>
+                <span class="d-badge accent">ENT-2026-000${deskState.entSeq}</span>
+              </div>
+
+              <div class="d-ent-input-row">
+                <div class="d-mini-field">
+                  <label>Party Company Name</label>
+                  <input class="d-mini-input" id="dentCompIn" value="${dr.companyName}" />
+                </div>
+                <div class="d-mini-field">
+                  <label>GST Supply Type</label>
+                  <select class="d-mini-select" id="dentSupSel">
+                    <option value="INTRA_STATE" ${dr.supplyType === 'INTRA_STATE' ? 'selected' : ''}>Intra-State (CGST + SGST)</option>
+                    <option value="INTER_STATE" ${dr.supplyType === 'INTER_STATE' ? 'selected' : ''}>Inter-State (IGST)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="d-table-wrap" style="margin-bottom:8px;">
+                <table class="d-table">
+                  <thead><tr><th>Imported Stock Item</th><th>Qty</th><th>Rate</th><th style="text-align:right;">Total (+18% GST)</th><th></th></tr></thead>
+                  <tbody>
+                    ${dr.lines.length === 0
+                      ? `<tr><td colspan="5" style="text-align:center;color:var(--w-muted);padding:12px;">Click <strong>+ Import</strong> on any stock item on the right →</td></tr>`
+                      : dr.lines.map((l, idx) => `
+                        <tr>
+                          <td>
+                            <strong>${l.name}</strong>
+                            <div style="font-size:0.64rem;color:var(--w-profit);font-weight:700;">✓ Stock Linked (Auto-deducts)</div>
+                          </td>
+                          <td>
+                            <div class="d-stepper">
+                              <button type="button" class="d-step-btn" data-dent-ldec="${idx}">−</button>
+                              <strong style="min-width:14px;text-align:center;font-size:0.74rem;">${l.qty}</strong>
+                              <button type="button" class="d-step-btn plus" data-dent-linc="${idx}">+</button>
+                            </div>
+                          </td>
+                          <td>${formatINR(l.rate)}</td>
+                          <td style="text-align:right;font-weight:700;">${formatINR(l.qty * l.rate * 1.18)}</td>
+                          <td><button type="button" class="d-btn-xs" data-dent-ldel="${idx}">✕</button></td>
+                        </tr>
+                      `).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <div class="d-chip-bar">
+                  <button type="button" class="d-chip ${dr.paidPct === 0 ? 'active' : ''}" data-dent-pp="0">0% Credit</button>
+                  <button type="button" class="d-chip ${dr.paidPct === 50 ? 'active' : ''}" data-dent-pp="50">50% Adv</button>
+                  <button type="button" class="d-chip ${dr.paidPct === 100 ? 'active' : ''}" data-dent-pp="100">100% Paid</button>
+                </div>
+                <div style="font-size:0.74rem;">
+                  Total: <strong>${formatINR(grand)}</strong> ·
+                  <span style="color:${due > 0 ? 'var(--w-loss)' : 'var(--w-profit)'};font-weight:800;">
+                    ${due > 0 ? `Due: ${formatINR(due)} → Follow-Up` : '✓ Paid in Full → Billings'}
+                  </span>
+                </div>
+              </div>
+
+              <button type="button" class="d-cta-btn" id="dentSaveBillSimBtn" ${dr.lines.length === 0 ? 'disabled' : ''}>
+                💾 Save Bill, Deduct Stock &amp; Preview Enterprise PDF
+              </button>
+            </div>
+
+            <div class="d-card">
+              <div class="d-card-head" style="margin-bottom:8px;">
+                <div>
+                  <div class="d-card-title">📦 Import from Live Stock</div>
+                  <div class="d-card-sub">Click + Import to pull item name, price &amp; auto-deduct stock</div>
+                </div>
+              </div>
+              <div class="d-stock-import-list">
+                ${catalogItems.slice(0, 6).map((it) => `
+                  <div class="d-stock-import-row">
+                    <div>
+                      <div style="font-weight:700;">${it.name}</div>
+                      <div style="font-size:0.66rem;color:var(--w-muted);">${formatINR(it.sellingPrice)} / ${it.unit} · <strong style="color:${it.stock <= it.minStock ? 'var(--w-warn)' : 'var(--w-profit)'};">Avail: ${it.stock}</strong></div>
+                    </div>
+                    <button type="button" class="d-btn-xs primary" data-dent-imp="${it.id}" ${it.stock <= 0 ? 'disabled' : ''}>+ Import</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      desktopViewport.innerHTML = `
+        <div class="d-shell">
+          ${renderDesktopAdminSidebar(deskState.screen)}
+          <div class="d-main">
+            <div class="d-topbar">
+              <div>
+                <h3>Enterprise B2B Suite</h3>
+                <p>B2B GST billings, Import-from-Stock auto-deduction &amp; live PC-clock Follow-Up</p>
+              </div>
+              <div class="d-topbar-right">
+                <span class="d-badge neutral">ID: PORTAL-BAKE01</span>
+                <span class="d-badge profit">● Firebase Synced</span>
+              </div>
+            </div>
+            <div class="d-workspace">
+              ${subHeader}
+              ${innerBody}
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (deskState.screen === 'admin-dashboard') {
       const d = dashboardData[deskState.dashRange];
       const ranges = ['Today', 'This Week', 'This Month', 'All Time'];
       desktopViewport.innerHTML = `
@@ -1443,8 +2041,178 @@
       btn.addEventListener('click', () => {
         deskState.screen = btn.getAttribute('data-dnav');
         deskState.outletNotice = '';
+        deskState.entNotice = '';
         renderDesktopShowcase();
       });
+    });
+
+    desktopViewport.querySelectorAll('[data-dent-f]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        deskState.entFilter = btn.getAttribute('data-dent-f');
+        renderDesktopShowcase();
+      });
+    });
+
+    desktopViewport.querySelectorAll('[data-dent-fuf]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        deskState.entFuFilter = btn.getAttribute('data-dent-fuf');
+        renderDesktopShowcase();
+      });
+    });
+
+    desktopViewport.querySelectorAll('[data-dent-pdf]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const b = deskState.entBills.find((x) => x.id === btn.getAttribute('data-dent-pdf'));
+        if (b) openEnterprisePdfModal(b);
+      });
+    });
+
+    desktopViewport.querySelectorAll('[data-dent-pay]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const b = deskState.entBills.find((x) => x.id === btn.getAttribute('data-dent-pay'));
+        if (!b) return;
+        const settledAmt = b.dueAmount;
+        b.paidAmount = b.grandTotal;
+        b.dueAmount = 0;
+        b.urgency = 'SETTLED';
+        b.daysPastDue = 0;
+        b.nextFollowUpDate = '';
+        b.remarks = `Settled ${formatINR(settledAmt)} in full — auto-cleared from Follow-Up!`;
+        deskState.entNotice = `${b.invoiceNumber} (${b.companyName}) settled for ${formatINR(settledAmt)} — automatically removed from Follow-Up & marked PAID!`;
+        renderDesktopShowcase();
+      });
+    });
+
+    desktopViewport.querySelectorAll('[data-dent-log]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const b = deskState.entBills.find((x) => x.id === btn.getAttribute('data-dent-log'));
+        if (!b) return;
+        const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        b.remarks = `Call logged at ${nowTime}: Client confirmed payment transfer by tomorrow.`;
+        b.nextFollowUpDate = 'Tomorrow @ 11:00 AM';
+        deskState.entNotice = `Follow-Up logged for ${b.invoiceNumber} (${b.companyName}) and synced to PC clock.`;
+        renderDesktopShowcase();
+      });
+    });
+
+    document.getElementById('dentCompIn')?.addEventListener('input', (e) => {
+      deskState.entDraft.companyName = e.target.value;
+    });
+    document.getElementById('dentSupSel')?.addEventListener('change', (e) => {
+      deskState.entDraft.supplyType = e.target.value;
+    });
+
+    desktopViewport.querySelectorAll('[data-dent-pp]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        deskState.entDraft.paidPct = Number(btn.getAttribute('data-dent-pp') || 0);
+        renderDesktopShowcase();
+      });
+    });
+
+    desktopViewport.querySelectorAll('[data-dent-imp]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-dent-imp');
+        const it = catalogItems.find((x) => x.id === id);
+        if (!it || it.stock <= 0) return;
+        const existing = deskState.entDraft.lines.find((l) => l.itemId === id);
+        if (existing) {
+          if (existing.qty < it.stock) existing.qty += 1;
+        } else {
+          deskState.entDraft.lines.push({ itemId: it.id, name: it.name, qty: 1, unit: it.unit, rate: it.sellingPrice, gst: 18 });
+        }
+        deskState.entNotice = `Imported "${it.name}" (${formatINR(it.sellingPrice)}/${it.unit}) from Stock — will auto-deduct on Save.`;
+        renderDesktopShowcase();
+      });
+    });
+
+    desktopViewport.querySelectorAll('[data-dent-linc]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const l = deskState.entDraft.lines[Number(btn.getAttribute('data-dent-linc'))];
+        const it = catalogItems.find((x) => x.id === l?.itemId);
+        if (l && (!it || l.qty < it.stock)) {
+          l.qty += 1;
+          renderDesktopShowcase();
+        }
+      });
+    });
+
+    desktopViewport.querySelectorAll('[data-dent-ldec]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-dent-ldec'));
+        const l = deskState.entDraft.lines[idx];
+        if (!l) return;
+        if (l.qty <= 1) deskState.entDraft.lines.splice(idx, 1);
+        else l.qty -= 1;
+        renderDesktopShowcase();
+      });
+    });
+
+    desktopViewport.querySelectorAll('[data-dent-ldel]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        deskState.entDraft.lines.splice(Number(btn.getAttribute('data-dent-ldel')), 1);
+        renderDesktopShowcase();
+      });
+    });
+
+    document.getElementById('dentSaveBillSimBtn')?.addEventListener('click', () => {
+      const dr = deskState.entDraft;
+      if (!dr.lines.length) return;
+      // Deduct stock directly from catalogItems so Inventory Stock tab reflects it immediately!
+      let deductedSummary = [];
+      for (const l of dr.lines) {
+        const it = catalogItems.find((x) => x.id === l.itemId);
+        if (it) {
+          const take = Math.min(it.stock, l.qty);
+          it.stock = Math.max(0, it.stock - take);
+          deductedSummary.push(`${it.name} (−${take})`);
+        }
+      }
+      const sub = dr.lines.reduce((s, l) => s + l.qty * l.rate, 0);
+      const gst = Math.round(sub * 0.18 * 100) / 100;
+      const grand = Math.round((sub + gst) * 100) / 100;
+      const paid = Math.round(grand * (dr.paidPct / 100) * 100) / 100;
+      const due = Math.max(0, Math.round((grand - paid) * 100) / 100);
+      const invNo = `ENT-2026-000${deskState.entSeq++}`;
+      const newBill = {
+        id: 'eb_sim_' + Date.now(),
+        invoiceNumber: invNo,
+        businessModel: dr.businessModel,
+        companyName: (dr.companyName || 'Enterprise Client').trim(),
+        contactPerson: 'Accounts Desk',
+        contactPhone: '+91 98300 77889',
+        contactEmail: 'accounts@client.in',
+        companyAddress: 'Salt Lake Sector V, Kolkata',
+        shippingAddress: 'Same as Billing Address',
+        partyGstin: dr.partyGstin,
+        partyPan: 'AAECE4120N',
+        placeOfSupply: dr.supplyType === 'INTER_STATE' ? 'Odisha (21)' : 'West Bengal (19)',
+        poNumber: `PO-${deskState.entSeq * 17}`,
+        ewayBillNo: '',
+        billingDate: new Date().toISOString().slice(0, 10),
+        creditDays: due > 0 ? 15 : 0,
+        dueDate: due > 0 ? 'Today' : new Date().toISOString().slice(0, 10),
+        supplyType: dr.supplyType,
+        subtotal: sub,
+        gstAmount: gst,
+        grandTotal: grand,
+        paidAmount: paid,
+        dueAmount: due,
+        urgency: due > 0 ? 'DUE_TODAY' : 'SETTLED',
+        daysPastDue: 0,
+        ageingBucket: 'Current',
+        nextFollowUpDate: due > 0 ? 'Today @ 05:00 PM' : '',
+        channel: due > 0 ? 'PHONE' : 'NEFT / RTGS',
+        remarks: due > 0 ? `New credit bill (${formatINR(due)} pending due)` : 'Paid in full at billing',
+        ptpDate: '',
+        stockDeducted: true,
+        lineItems: dr.lines.map((l) => ({ description: l.name, hsnSac: '1905', qty: l.qty, unit: l.unit, rate: l.rate, gst: l.gst })),
+      };
+      deskState.entBills.unshift(newBill);
+      dr.lines = [];
+      deskState.screen = due > 0 ? 'admin-enterprise-followup' : 'admin-enterprise-billings';
+      deskState.entNotice = `Saved ${invNo} · Stock auto-deducted (${deductedSummary.join(', ')}) — check the Inventory Stock tab!`;
+      renderDesktopShowcase();
+      openEnterprisePdfModal(newBill);
     });
 
     desktopViewport.querySelectorAll('[data-ddash]').forEach((btn) => {
@@ -1557,7 +2325,17 @@
     btn.addEventListener('click', () => {
       deskState.screen = btn.getAttribute('data-dscreen');
       deskState.outletNotice = '';
+      deskState.entNotice = '';
       renderDesktopShowcase();
+    });
+  });
+
+  document.querySelectorAll('[data-jump-dscreen]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      deskState.screen = btn.getAttribute('data-jump-dscreen');
+      deskState.entNotice = '';
+      renderDesktopShowcase();
+      document.getElementById('desktop')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 

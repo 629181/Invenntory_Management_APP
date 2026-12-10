@@ -4107,3 +4107,402 @@ code {
     display: none;
   }
 }
+
+
+/* ==========================================================================
+   Enterprise B2B Billing, Stock Import & Follow-Up Showcase + Simulator
+   ========================================================================== */
+.enterprise-section {
+  position: relative;
+}
+
+.ent-feature-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.ent-visual-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.ent-visual-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--amber);
+}
+
+.ent-visual-img {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-muted);
+}
+
+.ent-visual-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.ent-visual-card:hover .ent-visual-img img {
+  transform: scale(1.04);
+}
+
+.ent-visual-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.ent-visual-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.ent-visual-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.ent-visual-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.ent-visual-pills span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.ent-sim-launcher {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.1) 0%, rgba(15, 23, 42, 0.04) 55%, rgba(16, 185, 129, 0.1) 100%);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ent-sim-launcher h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin: 0 0 4px;
+}
+
+.ent-sim-launcher p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.ent-sim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Inside Windows Desktop Simulator — Enterprise Sub-UI */
+.d-ent-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--w-border);
+}
+
+.d-clock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: var(--w-bg);
+  border: 1px solid var(--w-border);
+  color: var(--w-text);
+}
+
+.d-ageing-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--w-card);
+  border: 1px solid var(--w-border);
+  font-size: 0.7rem;
+}
+
+.d-age-chip {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--w-bg);
+  border: 1px solid var(--w-border);
+  font-weight: 700;
+  color: var(--w-muted);
+}
+
+.d-age-chip.warn {
+  color: var(--w-warn);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.d-age-chip.loss {
+  color: var(--w-loss);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.d-ent-builder-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.d-ent-input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.d-mini-field label {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--w-muted);
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.d-mini-input,
+.d-mini-select {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--w-border);
+  background: var(--w-bg);
+  color: var(--w-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.d-stock-import-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.d-stock-import-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: var(--w-bg);
+  border: 1px solid var(--w-border);
+  font-size: 0.74rem;
+}
+
+.d-btn-xs {
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--w-border);
+  background: var(--w-card);
+  color: var(--w-text);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.d-btn-xs:hover:not(:disabled) {
+  border-color: var(--w-accent);
+  color: var(--w-accent);
+}
+
+.d-btn-xs.primary {
+  background: var(--w-accent);
+  border-color: var(--w-accent);
+  color: #ffffff;
+}
+
+.d-btn-xs.profit {
+  border-color: var(--w-profit);
+  color: var(--w-profit);
+}
+
+.d-btn-xs:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.d-nav-pill-cnt {
+  margin-left: auto;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+/* Enterprise A4 GST Tax Invoice PDF Sheet inside Modal */
+.epdf-banner {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 16px 20px;
+  border-top: 5px solid #d97706;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.epdf-status-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-top: 6px;
+  color: #ffffff;
+}
+
+.epdf-status-pill.paid { background: #059669; }
+.epdf-status-pill.partial { background: #d97706; }
+.epdf-status-pill.unpaid { background: #dc2626; }
+
+.epdf-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  margin: 12px 0;
+  font-size: 0.72rem;
+}
+
+.epdf-meta-cell {
+  padding: 7px 9px;
+  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.epdf-meta-cell span {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.epdf-meta-cell strong {
+  color: #0f172a;
+}
+
+.epdf-party-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.epdf-party-box {
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: 0.74rem;
+}
+
+.epdf-party-head {
+  background: #e2e8f0;
+  color: #1e293b;
+  font-weight: 800;
+  font-size: 0.68rem;
+  padding: 5px 10px;
+  text-transform: uppercase;
+}
+
+.epdf-party-body {
+  padding: 8px 10px;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.epdf-bottom-split {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.epdf-words-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  padding: 10px 12px;
+  font-size: 0.74rem;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.epdf-due-strip {
+  padding: 6px 9px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.epdf-due-strip.due { background: #fef2f2; color: #b91c1c; }
+.epdf-due-strip.paid { background: #ecfdf5; color: #047857; }
+
+@media (max-width: 960px) {
+  .ent-feature-gallery,
+  .d-ent-builder-grid,
+  .epdf-party-split,
+  .epdf-bottom-split {
+    grid-template-columns: 1fr;
+  }
+  .epdf-meta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
