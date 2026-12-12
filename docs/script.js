@@ -94,7 +94,7 @@
     },
   };
 
-  // Sample products directly from BillingsScreen.kt & CsvDatabaseManager.kt
+  // Sample products for interactive website showcase preview
   const catalogItems = [
     { id: 'sample_1', name: 'Fresh Cream Cake (1 kg)', category: 'IN_HOUSE', costPrice: 250, sellingPrice: 450, stock: 15, minStock: 10, unit: 'Pcs', supplier: null },
     { id: 'sample_2', name: 'Chocolate Brownie', category: 'IN_HOUSE', costPrice: 30, sellingPrice: 80, stock: 40, minStock: 15, unit: 'Pcs', supplier: null },
@@ -769,7 +769,7 @@
         priceBreakdownList.innerHTML = `
           <div class="breakdown-row"><span>Store Locations Included</span><strong>1 Private Shop</strong></div>
           <div class="breakdown-row"><span>POS Billing &amp; A4 GST PDFs</span><strong>Included</strong></div>
-          <div class="breakdown-row"><span>Local CSV + Local P2P Sync</span><strong>Included</strong></div>
+          <div class="breakdown-row"><span>100% Live Firebase RTDB Cloud Sync</span><strong>Included</strong></div>
           <div class="breakdown-row"><span>Monthly Total Payable</span><strong>${formatINR(PRICING.PRIVATE_SHOP_PRICE_MONTHLY)}</strong></div>
         `;
       }
@@ -1866,10 +1866,10 @@
             <div class="d-topbar">
               <div>
                 <h3>Point of Sale &amp; GST Billings</h3>
-                <p>Private Shop 100% Offline CSV terminal with instant A4 Tax Invoice PDFs</p>
+                <p>Private Shop live Firebase Cloud terminal with instant A4 Tax Invoice PDFs</p>
               </div>
               <div class="d-topbar-right">
-                <span class="d-badge profit">● 100% Offline CSV</span>
+                <span class="d-badge profit">● Firebase RTDB Live</span>
               </div>
             </div>
             <div class="d-workspace">
