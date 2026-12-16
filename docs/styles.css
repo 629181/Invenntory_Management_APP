@@ -5,11 +5,11 @@
 
 :root {
   /* Core Brand Palette */
-  --amber: #d97706;
-  --amber-dark: #b45309;
-  --amber-bright: #f59e0b;
-  --amber-soft: #fef3c7;
-  --amber-on-soft: #78350f;
+  --amber: #7c3aed;
+  --amber-dark: #5b21b6;
+  --amber-bright: #8b5cf6;
+  --amber-soft: #ede9fe;
+  --amber-on-soft: #4c1d95;
 
   --purple: #7c3aed;
   --purple-dark: #6d28d9;
@@ -67,8 +67,8 @@
   --text-muted: #cbd5e1;
   --text-subtle: #94a3b8;
 
-  --amber-soft: rgba(217, 119, 6, 0.18);
-  --amber-on-soft: #fcd34d;
+  --amber-soft: rgba(124, 58, 237, 0.18);
+  --amber-on-soft: #c4b5fd;
   --purple-soft: rgba(124, 58, 237, 0.2);
   --purple-on-soft: #ddd6fe;
   --emerald-soft: rgba(16, 185, 129, 0.18);
@@ -153,7 +153,7 @@ code {
   height: 520px;
   top: -160px;
   left: -120px;
-  background: radial-gradient(circle, #fbbf24 0%, rgba(217, 119, 6, 0) 70%);
+  background: radial-gradient(circle, #a78bfa 0%, rgba(124, 58, 237, 0) 70%);
 }
 
 .bg-orb-purple {
@@ -198,7 +198,7 @@ code {
 
 .brand-icon {
   border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
 }
 
 .brand-text {
@@ -314,14 +314,14 @@ code {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(217, 119, 6, 0.28);
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.28);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(217, 119, 6, 0.38);
+  box-shadow: 0 12px 26px rgba(124, 58, 237, 0.38);
   filter: brightness(1.04);
 }
 
@@ -428,7 +428,7 @@ code {
   font-size: 0.82rem;
   font-weight: 700;
   margin-bottom: 20px;
-  border: 1px solid rgba(217, 119, 6, 0.2);
+  border: 1px solid rgba(124, 58, 237, 0.2);
 }
 
 .pulse-dot {
@@ -455,7 +455,7 @@ code {
 }
 
 .gradient-text {
-  background: linear-gradient(125deg, #d97706 0%, #f59e0b 48%, #7c3aed 100%);
+  background: linear-gradient(125deg, #7c3aed 0%, #8b5cf6 48%, #7c3aed 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -552,7 +552,7 @@ code {
   font-size: 0.76rem;
   font-weight: 700;
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
-  border: 1px solid rgba(251, 191, 36, 0.45);
+  border: 1px solid rgba(167, 139, 250, 0.45);
 }
 
 .sync-badge svg {
@@ -655,8 +655,8 @@ code {
 .mini-adm-pill {
   font-size: 9px;
   font-weight: 800;
-  color: #d97706;
-  background: #fef3c7;
+  color: #7c3aed;
+  background: #ede9fe;
   padding: 4px 7px;
   border-radius: 999px;
 }
@@ -673,7 +673,7 @@ code {
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 999px;
-  background: #d97706;
+  background: #7c3aed;
   color: #ffffff;
 }
 
@@ -747,7 +747,7 @@ code {
   border-radius: 50%;
   display: inline-block;
 }
-.dot-amber { background: #d97706; }
+.dot-amber { background: #7c3aed; }
 .dot-green { background: #10b981; }
 
 .mini-bars {
@@ -772,7 +772,7 @@ code {
 
 .bar-amber {
   width: 14px;
-  background: rgba(217, 119, 6, 0.88);
+  background: rgba(124, 58, 237, 0.88);
   border-radius: 4px 4px 0 0;
 }
 
@@ -791,8 +791,8 @@ code {
 }
 
 .mini-alert-row {
-  background: #fef3c7;
-  color: #92400e;
+  background: #ede9fe;
+  color: #5b21b6;
   border-radius: 9px;
   padding: 7px 9px;
   font-size: 9px;
@@ -805,7 +805,7 @@ code {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #f59e0b;
+  background: #8b5cf6;
   flex-shrink: 0;
 }
 
@@ -822,7 +822,7 @@ code {
 }
 
 .mini-bottom-nav span.active {
-  color: #d97706;
+  color: #7c3aed;
 }
 
 /* Mini Outlet Phone Styles */
@@ -1005,7 +1005,7 @@ code {
   backdrop-filter: blur(8px);
 }
 
-.tag-amber { background: rgba(217, 119, 6, 0.92); color: #ffffff; }
+.tag-amber { background: rgba(124, 58, 237, 0.92); color: #ffffff; }
 .tag-slate { background: rgba(15, 23, 42, 0.88); color: #f8fafc; }
 .tag-purple { background: rgba(124, 58, 237, 0.92); color: #ffffff; }
 
@@ -1095,7 +1095,7 @@ code {
 }
 
 .app-card-admin::before {
-  background: linear-gradient(90deg, #f59e0b, #10b981);
+  background: linear-gradient(90deg, #8b5cf6, #10b981);
 }
 
 .app-card-outlet::before {
@@ -1262,7 +1262,7 @@ code {
 
 .tour-tab.active {
   border-color: var(--amber);
-  box-shadow: 0 10px 26px rgba(217, 119, 6, 0.14);
+  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.14);
 }
 
 .tour-tab.active[data-screen="outletapp"] {
@@ -1380,9 +1380,9 @@ code {
   --p-text: #0f172a;
   --p-muted: #64748b;
   --p-border: rgba(15, 23, 42, 0.08);
-  --p-primary: #d97706;
-  --p-primary-soft: #fef3c7;
-  --p-on-primary-soft: #78350f;
+  --p-primary: #7c3aed;
+  --p-primary-soft: #ede9fe;
+  --p-on-primary-soft: #4c1d95;
 }
 
 .tour-phone[data-app-accent="purple"] {
@@ -1398,9 +1398,9 @@ code {
   --p-text: #f1f5f9;
   --p-muted: #cbd5e1;
   --p-border: rgba(148, 163, 184, 0.18);
-  --p-primary: #fbbf24;
-  --p-primary-soft: #78350f;
-  --p-on-primary-soft: #fef3c7;
+  --p-primary: #a78bfa;
+  --p-primary-soft: #4c1d95;
+  --p-on-primary-soft: #ede9fe;
 }
 
 .tour-phone[data-phone-theme="dark"][data-app-accent="purple"] {
@@ -1647,8 +1647,8 @@ code {
 }
 
 .p-alert-banner {
-  background: #fef3c7;
-  color: #92400e;
+  background: #ede9fe;
+  color: #5b21b6;
   border-radius: 12px;
   padding: 10px 12px;
   display: flex;
@@ -1731,7 +1731,7 @@ code {
 }
 
 .p-badge.green { background: #d1fae5; color: #065f46; }
-.p-badge.amber { background: #fef3c7; color: #92400e; }
+.p-badge.amber { background: #ede9fe; color: #5b21b6; }
 .p-badge.blue { background: #dbeafe; color: #1d4ed8; }
 .p-badge.purple { background: #ede9fe; color: #5b21b6; }
 
@@ -2259,8 +2259,8 @@ code {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  background: rgba(251, 191, 36, 0.18);
-  color: #fcd34d;
+  background: rgba(167, 139, 250, 0.18);
+  color: #c4b5fd;
   padding: 5px 11px;
   border-radius: 999px;
   margin-bottom: 10px;
@@ -2431,7 +2431,7 @@ code {
 
 .tech-link {
   color: var(--amber);
-  border-color: rgba(217, 119, 6, 0.35);
+  border-color: rgba(124, 58, 237, 0.35);
 }
 
 .tech-link:hover {
@@ -2945,7 +2945,7 @@ code {
 .legal-callout {
   background: var(--amber-soft);
   color: var(--amber-on-soft);
-  border: 1px solid rgba(217, 119, 6, 0.25);
+  border: 1px solid rgba(124, 58, 237, 0.25);
   border-radius: var(--radius-md);
   padding: 16px 20px;
   margin: 20px 0;
@@ -3245,7 +3245,7 @@ code {
   border-color: var(--amber);
   background: var(--amber-soft);
   color: var(--amber-on-soft);
-  box-shadow: 0 8px 22px rgba(217, 119, 6, 0.14);
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.14);
 }
 
 .desktop-tab[data-dscreen="outlets-pos"]:hover,
@@ -3275,13 +3275,13 @@ code {
   --w-border-strong: #cbd5e1;
   --w-text: #0f172a;
   --w-muted: #64748b;
-  --w-accent: #d97706;
-  --w-accent-soft: #fef3c7;
-  --w-accent-on-soft: #78350f;
+  --w-accent: #7c3aed;
+  --w-accent-soft: #ede9fe;
+  --w-accent-on-soft: #4c1d95;
   --w-profit: #059669;
   --w-profit-soft: #d1fae5;
-  --w-warn: #d97706;
-  --w-warn-soft: #fef3c7;
+  --w-warn: #7c3aed;
+  --w-warn-soft: #ede9fe;
   --w-loss: #ef4444;
   --w-loss-soft: #fee2e2;
 
@@ -3310,13 +3310,13 @@ code {
   --w-border-strong: #475569;
   --w-text: #f1f5f9;
   --w-muted: #94a3b8;
-  --w-accent: #fbbf24;
-  --w-accent-soft: rgba(251, 191, 36, 0.16);
-  --w-accent-on-soft: #fde68a;
+  --w-accent: #a78bfa;
+  --w-accent-soft: rgba(167, 139, 250, 0.16);
+  --w-accent-on-soft: #ddd6fe;
   --w-profit: #34d399;
   --w-profit-soft: rgba(16, 185, 129, 0.16);
-  --w-warn: #fbbf24;
-  --w-warn-soft: rgba(245, 158, 11, 0.18);
+  --w-warn: #a78bfa;
+  --w-warn-soft: rgba(139, 92, 246, 0.18);
   --w-loss: #f87171;
   --w-loss-soft: rgba(239, 68, 68, 0.18);
 }
@@ -4199,7 +4199,7 @@ code {
 }
 
 .ent-sim-launcher {
-  background: linear-gradient(135deg, rgba(217, 119, 6, 0.1) 0%, rgba(15, 23, 42, 0.04) 55%, rgba(16, 185, 129, 0.1) 100%);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(15, 23, 42, 0.04) 55%, rgba(16, 185, 129, 0.1) 100%);
   border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-xl);
   padding: 24px 28px;
@@ -4276,7 +4276,7 @@ code {
 
 .d-age-chip.warn {
   color: var(--w-warn);
-  border-color: rgba(245, 158, 11, 0.45);
+  border-color: rgba(139, 92, 246, 0.45);
 }
 
 .d-age-chip.loss {
@@ -4388,7 +4388,7 @@ code {
   background: #0f172a;
   color: #ffffff;
   padding: 16px 20px;
-  border-top: 5px solid #d97706;
+  border-top: 5px solid #7c3aed;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -4408,7 +4408,7 @@ code {
 }
 
 .epdf-status-pill.paid { background: #059669; }
-.epdf-status-pill.partial { background: #d97706; }
+.epdf-status-pill.partial { background: #7c3aed; }
 .epdf-status-pill.unpaid { background: #dc2626; }
 
 .epdf-meta-grid {
@@ -4505,4 +4505,344 @@ code {
   .epdf-meta-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+
+/* ==========================================================================
+   DELTA AI — Flagship Showcase Section (Royal Purple + Dark Royal Blue Theme)
+   ========================================================================== */
+.delta-section {
+  position: relative;
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.06) 0%, rgba(37, 99, 235, 0.05) 55%, transparent 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.delta-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.35);
+  margin-bottom: 14px;
+}
+
+.delta-showcase-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 28px;
+  align-items: stretch;
+  margin-bottom: 42px;
+}
+
+@media (max-width: 960px) {
+  .delta-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Interactive DELTA Dark Royal Blue Simulator Card */
+.delta-sim-card {
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #07142e 0%, #0a1c42 55%, #061229 100%);
+  border: 1px solid rgba(96, 165, 250, 0.34);
+  box-shadow: 0 24px 64px rgba(7, 20, 46, 0.42);
+  display: flex;
+  flex-direction: column;
+  color: #edf3ff;
+}
+
+.delta-sim-head {
+  padding: 14px 18px;
+  background: rgba(13, 33, 76, 0.95);
+  border-bottom: 1px solid rgba(96, 165, 250, 0.22);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.delta-sim-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.delta-logo-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.45);
+}
+
+.delta-sim-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+}
+
+.delta-volatile-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.25);
+  border: 1px solid rgba(96, 165, 250, 0.36);
+  color: #bfdbfe;
+}
+
+.delta-sim-langs {
+  padding: 10px 16px;
+  background: rgba(9, 24, 58, 0.85);
+  border-bottom: 1px solid rgba(96, 165, 250, 0.18);
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.delta-lang-group {
+  display: inline-flex;
+  gap: 4px;
+  background: rgba(6, 17, 42, 0.92);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  padding: 3px;
+  border-radius: 9px;
+}
+
+.delta-lang-pill {
+  border: none;
+  background: transparent;
+  color: #93b4e8;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+.delta-lang-pill.active {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  color: #ffffff;
+}
+
+.delta-sim-feed {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 235px;
+  flex: 1;
+}
+
+.delta-bubble {
+  max-width: 90%;
+  padding: 10px 13px;
+  border-radius: 13px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.delta-bubble-user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.35);
+}
+
+.delta-bubble-bot {
+  align-self: flex-start;
+  background: #112756;
+  color: #edf3ff;
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  border-bottom-left-radius: 4px;
+}
+
+.delta-action-tag {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.delta-sim-prompts {
+  padding: 12px 16px 14px;
+  border-top: 1px solid rgba(96, 165, 250, 0.2);
+  background: rgba(8, 21, 52, 0.94);
+}
+
+.delta-prompt-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #93b4e8;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.delta-prompt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.delta-prompt-btn {
+  border: 1px solid rgba(96, 165, 250, 0.32);
+  background: rgba(15, 38, 90, 0.9);
+  color: #dbeafe;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: all 0.16s ease;
+}
+
+.delta-prompt-btn:hover,
+.delta-prompt-btn.active {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+/* Interactive Image & PDF Catalogue Scanner Preview Card */
+.delta-ocr-card {
+  border-radius: 22px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.delta-ocr-tabs {
+  display: inline-flex;
+  gap: 6px;
+  background: var(--bg-muted);
+  padding: 4px;
+  border-radius: 11px;
+  align-self: flex-start;
+}
+
+.delta-ocr-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.delta-ocr-tab.active {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #ffffff;
+}
+
+.delta-ocr-table-wrap {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.delta-ocr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.delta-ocr-table th {
+  text-align: left;
+  padding: 9px 11px;
+  background: var(--purple-soft);
+  color: var(--purple-on-soft);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.delta-ocr-table td {
+  padding: 9px 11px;
+  border-top: 1px solid var(--border);
+}
+
+/* DELTA Usages & Advantages 6-Card Grid */
+.delta-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 960px) {
+  .delta-benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .delta-benefits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.delta-benefit-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.delta-benefit-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(124, 58, 237, 0.45);
+  box-shadow: var(--shadow-md);
+}
+
+.delta-benefit-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--purple-soft);
+  color: var(--purple);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.delta-benefit-card h3 {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  font-family: var(--font-display);
+}
+
+.delta-benefit-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.55;
 }

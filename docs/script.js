@@ -241,7 +241,7 @@
 
     tourPhone.setAttribute('data-app-accent', isOutletApp ? 'purple' : 'amber');
     if (stageAppIcon) stageAppIcon.src = isOutletApp ? './assets/icon-outlet.png?v=2' : './assets/icon-admin.png?v=2';
-    if (stageAppLabel) stageAppLabel.textContent = isOutletApp ? 'Deal It Outlet Sales · Royal Purple' : 'Deal It Admin · Executive Amber';
+    if (stageAppLabel) stageAppLabel.textContent = isOutletApp ? 'Deal It Outlet Sales · Royal Purple' : 'Deal It Admin · Royal Purple + DELTA';
 
     if (screen === 'dashboard') {
       const d = dashboardData[tourState.dashboardRange];
@@ -488,7 +488,7 @@
               <strong>Active Outlets Plan Quota</strong>
               <div style="font-size:10px;">4 of 5 Outlets Active</div>
             </div>
-            <span class="p-badge amber" style="background:#78350f;color:#fff;">Upgrade</span>
+            <span class="p-badge amber" style="background:#4c1d95;color:#fff;">Upgrade</span>
           </div>
 
           <div class="p-tabs two">
@@ -1183,7 +1183,7 @@
           <div style="font-size:0.7rem;color:#94a3b8;">42 Park Street, Kolkata, West Bengal 700016</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:1.05rem;font-weight:800;color:#fbbf24;letter-spacing:0.03em;">ENTERPRISE TAX INVOICE</div>
+          <div style="font-size:1.05rem;font-weight:800;color:#c4b5fd;letter-spacing:0.03em;">ENTERPRISE TAX INVOICE</div>
           <div style="font-size:0.74rem;color:#cbd5e1;">${b.businessModel}</div>
           <span class="epdf-status-pill ${statusCls}">${statusTxt}</span>
         </div>
@@ -1191,7 +1191,7 @@
 
       <div style="padding:14px 18px 18px;">
         <div class="epdf-meta-grid">
-          <div class="epdf-meta-cell"><span>Invoice No.</span><strong style="color:#b45309;">${b.invoiceNumber}</strong></div>
+          <div class="epdf-meta-cell"><span>Invoice No.</span><strong style="color:#6d28d9;">${b.invoiceNumber}</strong></div>
           <div class="epdf-meta-cell"><span>Billing Date</span><strong>${b.billingDate}</strong></div>
           <div class="epdf-meta-cell"><span>Credit Terms</span><strong>${b.creditDays > 0 ? `Net ${b.creditDays} Days` : 'Due on Receipt'}</strong></div>
           <div class="epdf-meta-cell"><span>Payment Due Date</span><strong style="color:${isPaid ? '#059669' : '#dc2626'};">${b.dueDate}</strong></div>
@@ -1318,7 +1318,7 @@
           <img src="./assets/icon-admin.png?v=2" alt="" />
           <div>
             <div class="d-brand-title">Deal<span style="color:var(--w-accent);">It</span></div>
-            <div class="d-brand-sub">Desktop v2.1 Enterprise</div>
+            <div class="d-brand-sub">Desktop v3.0 · DELTA AI</div>
           </div>
         </div>
         <div class="d-company-pill">
@@ -1372,7 +1372,7 @@
         : 'Deal It — Desktop Stock Inventory, POS & Multi-Outlet Suite';
     }
     if (winModePill) {
-      winModePill.textContent = isOutlets ? 'Deal It Outlets.exe · Royal Purple' : 'Deal It.exe · Executive Amber';
+      winModePill.textContent = isOutlets ? 'Deal It Outlets.exe · Royal Purple' : 'Deal It.exe · Royal Purple + DELTA';
     }
 
     if (deskState.screen === 'admin-enterprise-billings' || deskState.screen === 'admin-enterprise-followup' || deskState.screen === 'admin-enterprise-new') {
@@ -2366,4 +2366,113 @@
       });
     });
   });
+})();
+
+
+// =========================================================================
+// DELTA AI Interactive Website Simulator & Image/PDF Catalogue Preview
+// =========================================================================
+(function () {
+  const DEMOS = {
+    company_bills: {
+      user: "Open the billings of Eastern Infra Projects",
+      bot: "Opened 2 Enterprise bill(s) for <strong>Eastern Infra Projects</strong> — Total Billed ₹24,800, Paid ₹16,000, Due ₹8,800. Filtered Enterprise → Billings and opened ledger details.",
+      tag: "✓ Live Database Record Lookup",
+    },
+    ent_bill: {
+      user: "I want to make a new enterprise level billing",
+      bot: "Opened <strong>Enterprise GST Billing</strong>. Would you like to fill the required fields manually, or should DELTA ask you serially one by one? (You can also say <em>'Change company name to ...'</em> anytime.)",
+      tag: "✓ Guided Serial Form Filling + Voice Callbacks",
+    },
+    pos_checkout: {
+      user: "Checkout 2 Cold Brew Coffee and 1 Organic Honey with 5% discount",
+      bot: "POS Checkout <strong>INV-8421</strong> ready: 2x Cold Brew Coffee, 1x Organic Honey (5% off · Total ₹548.63). Say <em>'Yes'</em> to complete checkout & generate receipt PDF.",
+      tag: "✓ Clean POS & Checkout Routing",
+    },
+    bn_add: {
+      user: "আমি ইনভেন্টরিতে একটা নতুন জিনিস যোগ করতে চাই",
+      bot: "আমি <strong>নতুন আইটেম যোগ করুন</strong> ডায়ালগ বক্স খুলে দিয়েছি। আপনি কি নিজে হাতে ভরবেন, নাকি DELTA এক এক করে জিজ্ঞেস করে ভরে দেবে? (ফাঁকা রাখতে <em>'ফাঁকা রাখো'</em> বলুন।)",
+      tag: "✓ Bengali (বাংলা) Guided Inventory Workflow",
+    },
+    hi_stock: {
+      user: "कम स्टॉक वाले आइटम दिखाओ",
+      bot: "2 आइटम का स्टॉक कम है: <strong>Organic Honey (4 Jar)</strong>, <strong>Cold Brew Coffee (6 Bottle)</strong>। इन्वेंटरी को लो-स्टॉक पर फ़िल्टर कर दिया गया है।",
+      tag: "✓ Hindi (हिन्दी) Live Stock Alert",
+    },
+    rename_item: {
+      user: "Cold Brew Coffee এর নাম বদলে Iced Coffee করো",
+      bot: "<strong>Cold Brew Coffee</strong>-এর নাম বদলে <strong>Iced Coffee</strong> করার জন্য Edit Item বক্স খোলা হয়েছে। কনফার্ম করতে <em>'হ্যাঁ'</em> বলুন।",
+      tag: "✓ Live Database Item Rename",
+    },
+  };
+
+  const feed = document.getElementById("deltaSimFeed");
+  const chips = document.querySelectorAll("[data-delta-demo]");
+  const langPills = document.querySelectorAll("[data-delta-lang]");
+
+  if (feed && chips.length) {
+    chips.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-delta-demo");
+        const demo = DEMOS[key];
+        if (!demo) return;
+        chips.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        feed.innerHTML = `
+          <div class="delta-bubble delta-bubble-user">${demo.user}</div>
+          <div class="delta-bubble delta-bubble-bot">
+            ${demo.bot}
+            <div><span class="delta-action-tag">${demo.tag}</span></div>
+          </div>
+        `;
+      });
+    });
+
+    langPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const l = pill.getAttribute("data-delta-lang");
+        langPills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        chips.forEach((c) => {
+          const cl = c.getAttribute("data-lang");
+          c.style.display = l === "all" || cl === l ? "" : "none";
+        });
+      });
+    });
+  }
+
+  const ocrTabs = document.querySelectorAll("[data-delta-ocr]");
+  const ocrBox = document.getElementById("deltaOcrPreview");
+  if (ocrTabs.length && ocrBox) {
+    ocrTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const mode = tab.getAttribute("data-delta-ocr");
+        ocrTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        if (mode === "catalog") {
+          ocrBox.innerHTML = `
+            <table class="delta-ocr-table">
+              <thead><tr><th>Dish Name</th><th>Half Plate</th><th>Full Plate</th><th>Stock</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Chicken Biryani</strong></td><td>₹140</td><td><strong>₹240</strong></td><td>45</td></tr>
+                <tr><td><strong>Veg Chowmein</strong></td><td>₹70</td><td><strong>₹120</strong></td><td>60</td></tr>
+                <tr><td><strong>Chilli Chicken</strong></td><td>₹130</td><td><strong>₹220</strong></td><td>35</td></tr>
+              </tbody>
+            </table>
+          `;
+        } else {
+          ocrBox.innerHTML = `
+            <table class="delta-ocr-table">
+              <thead><tr><th>Product Name</th><th>HSN</th><th>Qty</th><th>Sell ₹</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Chicken Biryani</strong></td><td><code>210690</code></td><td>45 Plate</td><td><strong>₹240.00</strong></td></tr>
+                <tr><td><strong>Veg Chowmein</strong></td><td><code>190230</code></td><td>60 Plate</td><td><strong>₹120.00</strong></td></tr>
+                <tr><td><strong>Chilli Chicken</strong></td><td><code>210690</code></td><td>35 Plate</td><td><strong>₹220.00</strong></td></tr>
+              </tbody>
+            </table>
+          `;
+        }
+      });
+    });
+  }
 })();
