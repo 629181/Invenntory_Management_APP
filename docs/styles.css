@@ -4846,3 +4846,156 @@ code {
   color: var(--text-muted);
   line-height: 1.55;
 }
+
+/* ==========================================================================
+   Legal Registration & Compliance Badges (UDYAM MSME + Trade License)
+   ========================================================================== */
+.footer-legal-strip {
+  margin-top: 28px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-legal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-legal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.footer-legal-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+  font-size: 0.74rem;
+  font-weight: 800;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+[data-theme="dark"] .footer-legal-verified {
+  color: #34d399;
+}
+
+.footer-legal-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.legal-reg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.legal-reg-pill strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.legal-reg-pill code {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--amber);
+  background: transparent;
+  padding: 0;
+}
+
+.footer-legal-rights {
+  font-size: 0.77rem;
+  color: var(--text-subtle);
+  line-height: 1.5;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.reg-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 20px;
+}
+
+.reg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--purple-soft);
+  color: var(--purple-on-soft);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.reg-badge.green {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+[data-theme="dark"] .reg-badge.green {
+  color: #34d399;
+}
+
+.support-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.support-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  transition: all var(--transition);
+}
+
+.support-chip:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
