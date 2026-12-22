@@ -241,7 +241,7 @@
 
     tourPhone.setAttribute('data-app-accent', isOutletApp ? 'purple' : 'amber');
     if (stageAppIcon) stageAppIcon.src = isOutletApp ? './assets/icon-outlet.png?v=2' : './assets/icon-admin.png?v=2';
-    if (stageAppLabel) stageAppLabel.textContent = isOutletApp ? 'Deal It Outlet Sales · Royal Purple' : 'Deal It Admin · Royal Purple + DELTA';
+    if (stageAppLabel) stageAppLabel.textContent = isOutletApp ? 'Deal It Outlet Sales · Royal Purple' : 'Deal It Admin · Royal Purple + Nexus';
 
     if (screen === 'dashboard') {
       const d = dashboardData[tourState.dashboardRange];
@@ -760,23 +760,23 @@
       multiOutletControls?.classList.add('hidden');
       privateShopControls?.classList.remove('hidden');
 
-      if (summaryPlanBadge) summaryPlanBadge.textContent = 'Private Single Store';
+      if (summaryPlanBadge) summaryPlanBadge.textContent = 'Private Single Store (30-Day Cycle)';
       if (summaryFinalTotal) summaryFinalTotal.textContent = formatINR(PRICING.PRIVATE_SHOP_PRICE_MONTHLY);
-      if (summaryPeriod) summaryPeriod.textContent = '/ month';
-      if (summaryPerOutletNote) summaryPerOutletNote.textContent = 'Flat fixed monthly license · All POS & GST PDF tools included';
+      if (summaryPeriod) summaryPeriod.textContent = '/ 30 days';
+      if (summaryPerOutletNote) summaryPerOutletNote.textContent = 'Flat 30-day license · Includes Nexus AI, Govt e-Invoice & UPI QR PDFs';
 
       if (priceBreakdownList) {
         priceBreakdownList.innerHTML = `
           <div class="breakdown-row"><span>Store Locations Included</span><strong>1 Private Shop</strong></div>
-          <div class="breakdown-row"><span>POS Billing &amp; A4 GST PDFs</span><strong>Included</strong></div>
-          <div class="breakdown-row"><span>100% Live Firebase RTDB Cloud Sync</span><strong>Included</strong></div>
-          <div class="breakdown-row"><span>Monthly Total Payable</span><strong>${formatINR(PRICING.PRIVATE_SHOP_PRICE_MONTHLY)}</strong></div>
+          <div class="breakdown-row"><span>Nexus AI + Govt e-Invoice (₹0 API)</span><strong>Included</strong></div>
+          <div class="breakdown-row"><span>Scannable UPI QR &amp; Firebase RTDB Sync</span><strong>Included</strong></div>
+          <div class="breakdown-row"><span>30-Day Total Payable</span><strong>${formatINR(PRICING.PRIVATE_SHOP_PRICE_MONTHLY)}</strong></div>
         `;
       }
       return;
     }
 
-    // MULTI_OUTLET Exact Calculation
+    // MULTI_OUTLET Strict 30-Day Consolidated Renewal Calculation
     modeMultiBtn?.classList.add('active');
     modeMultiBtn?.setAttribute('aria-selected', 'true');
     modePrivateBtn?.classList.remove('active');
@@ -792,36 +792,27 @@
     const totalCapacity = PRICING.BASE_OUTLETS + extraBlocks * PRICING.EXTRA_BLOCK_SIZE;
     const extraCostMonthly = extraBlocks * PRICING.EXTRA_BLOCK_PRICE_MONTHLY;
     const monthlySubtotal = PRICING.BASE_PRICE_MONTHLY + extraCostMonthly;
+    const effectiveMonthlyPerOutlet = monthlySubtotal / pricingState.outlets;
 
-    const annualSubtotal = monthlySubtotal * 12;
-    const annualDiscount = annualSubtotal * (PRICING.ANNUAL_DISCOUNT_PERCENT / 100);
-    const finalPayable = pricingState.isAnnual ? annualSubtotal - annualDiscount : monthlySubtotal;
-    const effectiveMonthlyPerOutlet = (pricingState.isAnnual ? finalPayable / 12 : monthlySubtotal) / pricingState.outlets;
-
-    if (summaryPlanBadge) summaryPlanBadge.textContent = `Multi-Outlet · Up to ${totalCapacity} Outlets`;
-    if (summaryFinalTotal) summaryFinalTotal.textContent = formatINR(Math.round(finalPayable));
-    if (summaryPeriod) summaryPeriod.textContent = pricingState.isAnnual ? '/ year (billed annually)' : '/ month';
+    if (summaryPlanBadge) summaryPlanBadge.textContent = `Multi-Outlet · Up to ${totalCapacity} Outlets (30-Day Cycle)`;
+    if (summaryFinalTotal) summaryFinalTotal.textContent = formatINR(Math.round(monthlySubtotal));
+    if (summaryPeriod) summaryPeriod.textContent = '/ 30 days';
     if (summaryPerOutletNote) {
-      summaryPerOutletNote.textContent = `Effective ${formatINR(effectiveMonthlyPerOutlet, 2)} per outlet / month`;
+      summaryPerOutletNote.textContent = `Effective ${formatINR(effectiveMonthlyPerOutlet, 2)} per outlet · Mid-cycle additions billed on Day 30`;
     }
 
     if (priceBreakdownList) {
       let rows = `
-        <div class="breakdown-row"><span>Base Plan (up to ${PRICING.BASE_OUTLETS} outlets)</span><strong>${formatINR(PRICING.BASE_PRICE_MONTHLY)}/mo</strong></div>
+        <div class="breakdown-row"><span>Base Plan (up to ${PRICING.BASE_OUTLETS} outlets · 30d)</span><strong>${formatINR(PRICING.BASE_PRICE_MONTHLY)}</strong></div>
       `;
       if (extraBlocks > 0) {
         rows += `
-          <div class="breakdown-row"><span>${extraBlocks} Extra Block${extraBlocks > 1 ? 's' : ''} (+${extraBlocks * 2} outlets)</span><strong>${formatINR(extraCostMonthly)}/mo</strong></div>
-        `;
-      }
-      if (pricingState.isAnnual) {
-        rows += `
-          <div class="breakdown-row"><span>12-Month Subtotal</span><strong>${formatINR(annualSubtotal)}</strong></div>
-          <div class="breakdown-row discount"><span>Annual Savings (${PRICING.ANNUAL_DISCOUNT_PERCENT}% OFF)</span><strong>−${formatINR(Math.round(annualDiscount))}</strong></div>
+          <div class="breakdown-row"><span>${extraBlocks} Extra Block${extraBlocks > 1 ? 's' : ''} (+${extraBlocks * 2} outlets · ₹0 mid-cycle)</span><strong>+${formatINR(extraCostMonthly)}</strong></div>
         `;
       }
       rows += `
-        <div class="breakdown-row"><span>Companion Deal It Outlet App</span><strong>Included</strong></div>
+        <div class="breakdown-row"><span>Companion Deal It Outlet App + Nexus AI</span><strong>Included</strong></div>
+        <div class="breakdown-row"><span>Consolidated 30-Day Renewal Total</span><strong>${formatINR(monthlySubtotal)}</strong></div>
       `;
       priceBreakdownList.innerHTML = rows;
     }
@@ -1318,7 +1309,7 @@
           <img src="./assets/icon-admin.png?v=2" alt="" />
           <div>
             <div class="d-brand-title">Deal<span style="color:var(--w-accent);">It</span></div>
-            <div class="d-brand-sub">Desktop v3.0 · DELTA AI</div>
+            <div class="d-brand-sub">Desktop v3.0 · Nexus AI</div>
           </div>
         </div>
         <div class="d-company-pill">
@@ -1372,7 +1363,7 @@
         : 'Deal It — Desktop Stock Inventory, POS & Multi-Outlet Suite';
     }
     if (winModePill) {
-      winModePill.textContent = isOutlets ? 'Deal It Outlets.exe · Royal Purple' : 'Deal It.exe · Royal Purple + DELTA';
+      winModePill.textContent = isOutlets ? 'Deal It Outlets.exe · Royal Purple' : 'Deal It.exe · Royal Purple + Nexus';
     }
 
     if (deskState.screen === 'admin-enterprise-billings' || deskState.screen === 'admin-enterprise-followup' || deskState.screen === 'admin-enterprise-new') {
@@ -2370,39 +2361,39 @@
 
 
 // =========================================================================
-// DELTA AI Interactive Website Simulator & Image/PDF Catalogue Preview
+// Nexus AI Interactive Website Simulator & Image/PDF Catalogue Preview
 // =========================================================================
 (function () {
   const DEMOS = {
+    growth_ideas: {
+      user: "Analyze my business and suggest ideas to grow",
+      bot: "<strong>Live Growth Plan:</strong><br/>1. <strong>Unlock ₹18,500 Pending Cash:</strong> Share A4 PDFs with scannable <strong>UPI Payment QR</strong> over WhatsApp.<br/>2. <strong>Free ₹7,500 Slow Stock:</strong> Bundle Slow Ceramic Vase at 10% off with best-selling Cold Brew Coffee (60% margin).<br/>3. <strong>Onboard Corporate B2B Buyers:</strong> Issue ₹0-API Govt. GST e-Invoices (NIC IRN + QR).",
+      tag: "✓ Live Business Strategist (43-Intent Self-Owned ML)",
+    },
+    einvoice_guide: {
+      user: "How do I generate a Govt e-Invoice step by step?",
+      bot: "<strong>Step-by-Step Govt. GST e-Invoice (₹0 API · NIC IRP v1.1):</strong><br/>1. Tick <em>Enable Govt. GST e-Invoice</em> in Enterprise → New Billing &amp; save.<br/>2. Click <em>Save JSON &amp; Open NIC Portal</em> → upload JSON from Downloads on <code>einvoice1.gst.gov.in</code>.<br/>3. Download Signed JSON — Deal It <strong>auto-imports IRN + official NIC QR</strong> onto your A4 PDF!",
+      tag: "✓ Built-In Step-by-Step Interactive Guide",
+    },
     company_bills: {
       user: "Open the billings of Eastern Infra Projects",
-      bot: "Opened 2 Enterprise bill(s) for <strong>Eastern Infra Projects</strong> — Total Billed ₹24,800, Paid ₹16,000, Due ₹8,800. Filtered Enterprise → Billings and opened ledger details.",
-      tag: "✓ Live Database Record Lookup",
+      bot: "Opened 2 Enterprise bill(s) for <strong>Eastern Infra Projects</strong> — Total Billed ₹24,800, Paid ₹16,000, Due ₹8,800. Filtered Enterprise → Billings and opened full ledger + UPI QR preview.",
+      tag: "✓ Live Database Customer Bill Opener",
     },
-    ent_bill: {
-      user: "I want to make a new enterprise level billing",
-      bot: "Opened <strong>Enterprise GST Billing</strong>. Would you like to fill the required fields manually, or should DELTA ask you serially one by one? (You can also say <em>'Change company name to ...'</em> anytime.)",
-      tag: "✓ Guided Serial Form Filling + Voice Callbacks",
-    },
-    pos_checkout: {
-      user: "Checkout 2 Cold Brew Coffee and 1 Organic Honey with 5% discount",
-      bot: "POS Checkout <strong>INV-8421</strong> ready: 2x Cold Brew Coffee, 1x Organic Honey (5% off · Total ₹548.63). Say <em>'Yes'</em> to complete checkout & generate receipt PDF.",
-      tag: "✓ Clean POS & Checkout Routing",
+    einvoice_launch: {
+      user: "Generate govt e-invoice for Eastern Infra Projects",
+      bot: "Opened <strong>1-Click Govt. GST e-Invoice (NIC IRP v1.1)</strong> for Eastern Infra Projects (ENT-2026-009). Click <em>⚡ 1-Click: Save JSON &amp; Open NIC Portal</em> — Zero-Click Auto-Import will attach your official IRN &amp; QR automatically!",
+      tag: "✓ 1-Click Govt. e-Invoice Launcher",
     },
     bn_add: {
-      user: "আমি ইনভেন্টরিতে একটা নতুন জিনিস যোগ করতে চাই",
-      bot: "আমি <strong>নতুন আইটেম যোগ করুন</strong> ডায়ালগ বক্স খুলে দিয়েছি। আপনি কি নিজে হাতে ভরবেন, নাকি DELTA এক এক করে জিজ্ঞেস করে ভরে দেবে? (ফাঁকা রাখতে <em>'ফাঁকা রাখো'</em> বলুন।)",
-      tag: "✓ Bengali (বাংলা) Guided Inventory Workflow",
+      user: "সর্ষের তেল ২০ লিটার কেনা ১৪০ বিক্রি ১৭৫ স্টকে যোগ করো",
+      bot: "<strong>'Mustard Oil'</strong> (20 Ltr, কেনা ₹140.00, বিক্রি ₹175.00, HSN 1514) পরিষ্কার ইংরেজিতে ফর্ম ভরে ইনভেন্টরিতে যোগ করার জন্য প্রস্তুত! সেভ করতে <em>'হ্যাঁ'</em> বলুন।",
+      tag: "✓ Bengali Speech → Clean English Form Auto-Fill",
     },
     hi_stock: {
-      user: "कम स्टॉक वाले आइटम दिखाओ",
-      bot: "2 आइटम का स्टॉक कम है: <strong>Organic Honey (4 Jar)</strong>, <strong>Cold Brew Coffee (6 Bottle)</strong>। इन्वेंटरी को लो-स्टॉक पर फ़िल्टर कर दिया गया है।",
-      tag: "✓ Hindi (हिन्दी) Live Stock Alert",
-    },
-    rename_item: {
-      user: "Cold Brew Coffee এর নাম বদলে Iced Coffee করো",
-      bot: "<strong>Cold Brew Coffee</strong>-এর নাম বদলে <strong>Iced Coffee</strong> করার জন্য Edit Item বক্স খোলা হয়েছে। কনফার্ম করতে <em>'হ্যাঁ'</em> বলুন।",
-      tag: "✓ Live Database Item Rename",
+      user: "सरकारी ई-इनवॉइस कैसे बनाएं?",
+      bot: "<strong>स्टेप-बाय-स्टेप सरकारी ई-इनवॉइस (₹0 API):</strong><br/>1. Enterprise → New Billing में <em>Enable Govt. GST e-Invoice</em> टिक करके सेव करें।<br/>2. Downloads में सेव JSON को <code>einvoice1.gst.gov.in</code> पर अपलोड करें।<br/>3. Signed JSON डाउनलोड होते ही Deal It अपने आप IRN व सरकारी QR कोड A4 PDF में जोड़ देगा!",
+      tag: "✓ Hindi (हिन्दी) Step-by-Step Guide",
     },
   };
 
