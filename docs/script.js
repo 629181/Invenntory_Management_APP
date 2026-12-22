@@ -721,11 +721,11 @@
      3. Interactive Pricing Calculator (Exact SubscriptionPlanCalculator.kt)
      ------------------------------------------------------------------------ */
   const PRICING = {
-    PRIVATE_SHOP_PRICE_MONTHLY: 499,
+    PRIVATE_SHOP_PRICE_MONTHLY: 799,
     BASE_OUTLETS: 5,
-    BASE_PRICE_MONTHLY: 999,
+    BASE_PRICE_MONTHLY: 1799,
     EXTRA_BLOCK_SIZE: 2,
-    EXTRA_BLOCK_PRICE_MONTHLY: 349,
+    EXTRA_BLOCK_PRICE_MONTHLY: 499,
     ANNUAL_DISCOUNT_PERCENT: 20,
   };
 
