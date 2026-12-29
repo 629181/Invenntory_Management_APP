@@ -1,36 +1,36 @@
 {
-  "version": "4.1.0",
-  "releasedAt": "2026-12-29T12:48:00+05:30",
-  "releaseNotes": "7 Bill Templates (5 A4 GST/NIC e-Invoice + 2 Thermal 80mm/50mm Enterprise Rolls), Company Logo & Owner Digital Signature Sync, Owner/Staff PIN Lock, Optional HSN Toggle, OpenCV Adaptive Menu Scanner, and Retrained Nexus AI v8.",
+  "version": "4.1.1",
+  "releasedAt": "2026-12-29T13:17:00+05:30",
+  "releaseNotes": "v4.1.1 Stability & Auto-Update Release: Fixed desktop boot-screen recovery & retry, restored Outlets Desktop global state for live Auto-Update/Barcode/Hold Bills, prevented Outlets Android catalog abort on logo sync, off-main-thread PBKDF2 login & smooth Android session restore.",
   "apps": {
     "desktop_admin": {
-      "version": "4.1.0",
+      "version": "4.1.1",
       "downloadUrl": "https://629181.github.io/Invenntory_Management_APP/downloads/DealIt-Admin-Desktop.exe",
       "fileName": "DealIt-Admin-Desktop.exe",
-      "sha256": "a9ce20d03cce7f1320ea7c44dbd83afdb90244cee03975c876bf65fbaed4994a",
-      "sizeBytes": 98638832
+      "sha256": "fc0ef04c4e2aa3a5617cb975f2a8d22a1886d530c8e35258d5a51bef285675e2",
+      "sizeBytes": 98636672
     },
     "desktop_outlet": {
-      "version": "4.1.0",
+      "version": "4.1.1",
       "downloadUrl": "https://629181.github.io/Invenntory_Management_APP/downloads/DealIt-Outlets-Desktop.exe",
       "fileName": "DealIt-Outlets-Desktop.exe",
-      "sha256": "817fe016913a3a48cc946db07a0ddff65278824ecc9d4911255fcf903b99f8b2",
-      "sizeBytes": 67723720
+      "sha256": "86c06fffa39018ab40d74092fd4cb722e04296cfc948d8471c880ec66d6b99a4",
+      "sizeBytes": 67724584
     },
     "android_admin": {
-      "version": "4.1.0",
-      "versionCode": 5,
+      "version": "4.1.1",
+      "versionCode": 6,
       "downloadUrl": "https://629181.github.io/Invenntory_Management_APP/downloads/admin.apk",
       "fileName": "admin.apk",
-      "sha256": "f4e23f59b177fbfba872d568737a31b009b4184f4ca361990a8698d96f5b074a",
-      "sizeBytes": 66073801
+      "sha256": "6a200ab35d428d6d3997f0c1e72fb94027955eeb2d52d8474c9574ad58690d77",
+      "sizeBytes": 66090185
     },
     "android_outlet": {
-      "version": "4.1.0",
-      "versionCode": 5,
+      "version": "4.1.1",
+      "versionCode": 6,
       "downloadUrl": "https://629181.github.io/Invenntory_Management_APP/downloads/user.apk",
       "fileName": "user.apk",
-      "sha256": "76b31a149bb584064ef03f21f710c032a3d0d467ba1f1184a1803c22d63eb5de",
+      "sha256": "b8701ecb2808983ab225a585e53b4da79087321fb32eac32637be38f1c3747c1",
       "sizeBytes": 20251190
     }
   }
