@@ -11,12 +11,12 @@
   <meta property="og:image" content="./assets/hero-store-ops.jpg" />
   <link rel="icon" type="image/png" href="./assets/icon-admin.png?v=3" />
 
-  <!-- Typography: Official SaaS Sans-Serif (Inter) & JetBrains Mono -->
+  <!-- Typography: Clean Enterprise Sans-Serif (Plus Jakarta Sans + Inter) & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <!-- Ambient Background Accents -->
@@ -56,11 +56,8 @@
           </svg>
         </button>
 
-        <a href="#download" class="btn btn-primary btn-sm nav-cta">
-          <span>Get the Apps</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 5l7 7-7 7"/>
-          </svg>
+        <a href="#download" class="btn btn-outline btn-sm nav-cta">
+          <span>Download v4.1.1</span>
         </a>
 
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
@@ -88,197 +85,154 @@
   </header>
 
   <main id="top">
-    <!-- HERO SECTION -->
+    <!-- HERO SECTION (Clean Enterprise Layout) -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <div class="pill-badge">
-            <span class="pulse-dot"></span>
-            <span>v4.1.1 · 7 Bill Templates, Thermal Enterprise, Branding, PIN Lock, Nexus AI v8 &amp; Auto-Updates</span>
+      <div class="container">
+        <div class="zhero-grid">
+          <div class="zhero-copy reveal">
+            <h1 class="zhero-title">
+              Your business's growth,<br />
+              powered by <strong>Deal It &amp; Nexus AI.</strong>
+            </h1>
+
+            <div class="zhero-rule" aria-hidden="true"></div>
+
+            <p class="zhero-sub">
+              A unified, AI-supported stock management, GST e-Invoicing, and multi-outlet billing suite for Windows Desktop and Android — built by a registered Indian MSME that <span class="zhero-underline">keeps your data yours</span>.
+            </p>
+
+            <div class="zhero-actions">
+              <a href="#download" class="btn btn-primary btn-lg">
+                <span>Download Suite v4.1.1</span>
+                <span aria-hidden="true">›</span>
+              </a>
+              <a href="#v41-showcase" class="zhero-link">
+                <span>Inspect 7 Bill Samples</span>
+                <span aria-hidden="true">›</span>
+              </a>
+            </div>
+
+            <div class="zhero-meta-strip">
+              <div class="zhero-meta-item">
+                <strong>Nexus AI v8</strong>
+                <span>EN · हिन्दी · বাংলা</span>
+              </div>
+              <div class="zhero-meta-item">
+                <strong>7 Bill Templates</strong>
+                <span>5 A4 GST + 80/50mm</span>
+              </div>
+              <div class="zhero-meta-item">
+                <strong>Auto-Updates</strong>
+                <span>Windows &amp; Android</span>
+              </div>
+              <div class="zhero-meta-item">
+                <strong>₹799 / 30d</strong>
+                <span>Private Store Plan</span>
+              </div>
+            </div>
           </div>
 
-          <h1 class="hero-title">
-            AI-Supported Stock.<br />
-            <span class="gradient-text">Meet Nexus Billing &amp; Inventory.</span>
-          </h1>
-
-          <p class="hero-subtitle">
-            <strong>Deal It v4.1.1</strong> is an <strong>AI-supported stock management, 7-template GST &amp; Thermal billing, and auto-updating retail suite</strong> powered by <strong>Nexus AI v8 (49 Intents)</strong> in <strong>English, हिन्दी, and বাংলা</strong>. Upload your <strong>Company Logo &amp; Owner Digital Signature</strong> once to brand every A4 &amp; Thermal bill, lock margins with an <strong>Owner/Staff PIN</strong>, scan adaptive menus with <strong>OpenCV AI</strong>, and receive <strong>1-click self-installing updates</strong> across <strong>Windows Desktop (.exe)</strong> and <strong>Android</strong>.
-          </p>
-
-          <div class="hero-ctas">
-            <a href="#download" class="btn btn-primary btn-lg">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span>Download Android &amp; PC</span>
-            </a>
-            <a href="#delta-ai" class="btn btn-outline btn-lg">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <polygon points="12,3 22,20 2,20" fill="currentColor"/>
-              </svg>
-              <span>Meet Nexus AI</span>
-            </a>
-          </div>
-
-          <div class="hero-stats">
-            <div class="stat-item">
-              <span class="stat-val">Nexus v8</span>
-              <span class="stat-label">49 Intents · EN/HI/BN</span>
+          <!-- Right: Clean Featured Modules Card -->
+          <div class="zfeatured-card reveal" aria-label="Featured Deal It Modules">
+            <div class="zfeatured-head">
+              <span class="zfeatured-label">Featured Modules</span>
             </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-val">7 Templates</span>
-              <span class="stat-label">5 A4 + 80/50mm Roll</span>
+
+            <div class="zfeatured-grid">
+              <a href="#apps" class="zfeatured-item">
+                <span class="zfeatured-ico" style="color:#2563eb;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                </span>
+                <div>
+                  <h3>Admin Suite</h3>
+                  <p>Central stock control, P&amp;L analytics, Owner PIN lock &amp; suppliers.</p>
+                </div>
+              </a>
+
+              <a href="#desktop" class="zfeatured-item">
+                <span class="zfeatured-ico" style="color:#7c3aed;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-4h14l2 4"/><path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9"/><path d="M9 21v-6h6v6"/></svg>
+                </span>
+                <div>
+                  <h3>Outlet POS</h3>
+                  <p>High-speed branch billing synced live with headquarters every 3s.</p>
+                </div>
+              </a>
+
+              <a href="#v41-showcase" class="zfeatured-item">
+                <span class="zfeatured-ico" style="color:#0284c7;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                </span>
+                <div>
+                  <h3>Enterprise GST</h3>
+                  <p>7 A4 &amp; Thermal bill layouts, ₹0 NIC e-Invoice, logo &amp; signature.</p>
+                </div>
+              </a>
+
+              <a href="#delta-ai" class="zfeatured-item">
+                <span class="zfeatured-ico" style="color:#6d28d9;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 19 3 19"/><line x1="12" y1="10" x2="12" y2="14"/></svg>
+                </span>
+                <div>
+                  <h3>Nexus AI v8</h3>
+                  <p>49-intent on-device EN/HI/BN voice assistant &amp; OpenCV menu scan.</p>
+                </div>
+              </a>
+
+              <a href="#enterprise" class="zfeatured-item">
+                <span class="zfeatured-ico" style="color:#059669;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                </span>
+                <div>
+                  <h3>Follow-Up &amp; Ageing</h3>
+                  <p>Live PC-clock receivables queue, PTP remarks &amp; 1-tap WhatsApp.</p>
+                </div>
+              </a>
+
+              <a href="#download" class="zfeatured-item">
+                <span class="zfeatured-ico" style="color:#dc2626;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </span>
+                <div>
+                  <h3>Auto-Updates</h3>
+                  <p>Git-driven 1-click self-installing updates across PC &amp; Android.</p>
+                </div>
+              </a>
             </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-val">Auto-Update</span>
-              <span class="stat-label">1-Click PC &amp; Android</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-val">₹799<small>/30d</small></span>
-              <span class="stat-label">Private Shop Plan</span>
+
+            <div class="zfeatured-foot">
+              <a href="#download" class="zfeatured-explore">
+                <span>Explore All Downloads</span>
+                <span aria-hidden="true">›</span>
+              </a>
             </div>
           </div>
         </div>
 
-        <!-- Hero Dual-Phone Showcase -->
-        <div class="hero-visual reveal" aria-label="Preview of Deal It Admin and Outlet Android Apps">
-          <div class="sync-connector" aria-hidden="true">
-            <span class="sync-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-                <path d="M3 3v5h5"/>
-                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
-                <path d="M16 16h5v5"/>
-              </svg>
-              Live Cloud Sync · Firebase RTDB
-            </span>
+        <!-- Dual Pastel Spotlight Strip (Zoho-style Product Spotlights) -->
+        <div class="zspotlight-grid reveal">
+          <div class="zspot-card spot-blue">
+            <span class="zspot-corner-tag">Full-Stack Billing</span>
+            <div class="zspot-brand">
+              <img src="./assets/icon-admin.png?v=3" alt="" width="24" height="24" style="border-radius:5px;" />
+              <span>Deal It Enterprise v4.1.1</span>
+            </div>
+            <h3>Issue branded GST, NIC e-Invoices &amp; 80mm Thermal Rolls at scale</h3>
+            <p>Choose from 7 verified templates with dynamic Company Logo spacing, Owner Digital Signature, 22,609 offline HSN codes, and GSTR-1/3B CA exports.</p>
+            <a href="#v41-showcase" class="zspot-cta">View 7 Real Bill Samples ›</a>
           </div>
 
-          <!-- Primary Phone: Deal It Admin -->
-          <div class="hero-phone hero-phone-admin">
-            <div class="phone-notch"></div>
-            <div class="phone-screen admin-screen">
-              <div class="app-topbar">
-                <div class="app-topbar-left">
-                  <img src="./assets/icon-admin.png?v=2" alt="" class="mini-app-icon" />
-                  <div>
-                    <div class="mini-title">Artisan Bakehouse</div>
-                    <div class="mini-sub">Company ID: BAKE-01</div>
-                  </div>
-                </div>
-                <span class="mini-adm-pill">ADM</span>
-              </div>
-
-              <div class="mini-section-head">
-                <strong>Dashboard Overview</strong>
-                <span class="mini-chip active">This Month</span>
-              </div>
-
-              <div class="mini-kpi-grid">
-                <div class="mini-kpi">
-                  <span>Stock Value</span>
-                  <strong>₹4,82,500</strong>
-                </div>
-                <div class="mini-kpi">
-                  <span>Sales Revenue</span>
-                  <strong>₹3,18,450</strong>
-                </div>
-                <div class="mini-kpi profit">
-                  <span>Net Profit</span>
-                  <strong>₹1,14,920</strong>
-                </div>
-                <div class="mini-kpi loss">
-                  <span>Net Loss</span>
-                  <strong>₹0.00</strong>
-                </div>
-              </div>
-
-              <div class="mini-chart-card">
-                <div class="mini-chart-head">
-                  <span>Sales vs Profit</span>
-                  <div class="mini-legend">
-                    <i class="dot-amber"></i>Sales
-                    <i class="dot-green"></i>Profit
-                  </div>
-                </div>
-                <div class="mini-bars">
-                  <div class="mini-bar-group"><div class="bar-amber" style="height:56%"></div><div class="bar-green" style="height:30%"></div><span>Mon</span></div>
-                  <div class="mini-bar-group"><div class="bar-amber" style="height:74%"></div><div class="bar-green" style="height:44%"></div><span>Tue</span></div>
-                  <div class="mini-bar-group"><div class="bar-amber" style="height:62%"></div><div class="bar-green" style="height:36%"></div><span>Wed</span></div>
-                  <div class="mini-bar-group"><div class="bar-amber" style="height:92%"></div><div class="bar-green" style="height:58%"></div><span>Thu</span></div>
-                  <div class="mini-bar-group"><div class="bar-amber" style="height:84%"></div><div class="bar-green" style="height:50%"></div><span>Fri</span></div>
-                  <div class="mini-bar-group"><div class="bar-amber" style="height:98%"></div><div class="bar-green" style="height:64%"></div><span>Sat</span></div>
-                </div>
-              </div>
-
-              <div class="mini-alert-row">
-                <span class="alert-dot"></span>
-                <span><strong>2 Low Stock Alerts</strong> · Butter Croissant (6 left)</span>
-              </div>
-
-              <div class="mini-bottom-nav">
-                <span class="active">Dashboard</span>
-                <span>Inventory</span>
-                <span>Outlets</span>
-                <span>3rd Party</span>
-              </div>
+          <div class="zspot-card spot-lavender">
+            <span class="zspot-corner-tag">On-Device AI</span>
+            <div class="zspot-brand">
+              <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:5px;background:#6d28d9;">
+                <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><polygon points="12,3 22,20 2,20" fill="#ffffff"/></svg>
+              </span>
+              <span>Nexus AI v8 Studio</span>
             </div>
-          </div>
-
-          <!-- Companion Phone: Deal It Outlet -->
-          <div class="hero-phone hero-phone-outlet">
-            <div class="phone-notch"></div>
-            <div class="phone-screen outlet-screen">
-              <div class="outlet-header-card">
-                <div class="outlet-header-top">
-                  <img src="./assets/icon-outlet.png?v=2" alt="" class="mini-app-icon" />
-                  <div>
-                    <div class="outlet-name">Park Street Outlet</div>
-                    <div class="outlet-code">Company ID: BAKE-01</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="outlet-prod-list">
-                <div class="outlet-prod-item">
-                  <div>
-                    <strong>Fresh Cream Cake (1kg)</strong>
-                    <small>₹450 / Pcs · Avail: 14</small>
-                    <em>After bill: 12 Pcs</em>
-                  </div>
-                  <div class="qty-pill"><span>−</span><b>2</b><span>+</span></div>
-                </div>
-                <div class="outlet-prod-item">
-                  <div>
-                    <strong>Chocolate Brownie</strong>
-                    <small>₹80 / Pcs · Avail: 38</small>
-                    <em>After bill: 34 Pcs</em>
-                  </div>
-                  <div class="qty-pill"><span>−</span><b>4</b><span>+</span></div>
-                </div>
-                <div class="outlet-prod-item">
-                  <div>
-                    <strong>Fruit Juice (1L)</strong>
-                    <small>₹110 / Bottle · Avail: 42</small>
-                  </div>
-                  <div class="qty-pill"><span>−</span><b>0</b><span>+</span></div>
-                </div>
-              </div>
-
-              <div class="outlet-checkout-box">
-                <div class="outlet-sub-row">
-                  <span>Subtotal</span>
-                  <strong>₹1,220.00</strong>
-                </div>
-                <div class="outlet-btn">Complete purchase</div>
-              </div>
-            </div>
+            <h3>Nexus AI — your multilingual digital workforce</h3>
+            <p>Speak naturally in English, हिन्दी, or বাংলা to bill customers, inspect branch stock, scan printed menus with OpenCV, and get live growth insights at ₹0 API fees.</p>
+            <a href="#delta-ai" class="zspot-cta">Try Live Nexus Simulator ›</a>
           </div>
         </div>
       </div>
