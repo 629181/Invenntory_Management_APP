@@ -1,37 +1,37 @@
 {
-  "version": "4.1.1",
-  "releasedAt": "2026-12-29T13:17:00+05:30",
-  "releaseNotes": "v4.1.1 Stability & Auto-Update Release: Fixed desktop boot-screen recovery & retry, restored Outlets Desktop global state for live Auto-Update/Barcode/Hold Bills, prevented Outlets Android catalog abort on logo sync, off-main-thread PBKDF2 login & smooth Android session restore.",
+  "version": "4.1.2",
+  "releasedAt": "2026-12-30T13:16:00+05:30",
+  "releaseNotes": "v4.1.2 Pre-Launch Release: Permanent Release-Signed R8-Shrunk Android APKs (Outlet APK 2.36 MB, Admin APK 44 MB), GitHub Releases CDN Hosting, 7 Bill Templates, Company Logo & Signature Sync, Owner/Staff PIN Lock & Nexus AI v8.",
   "apps": {
     "desktop_admin": {
-      "version": "4.1.1",
-      "downloadUrl": "https://629181.github.io/Invenntory_Management_APP/downloads/DealIt-Admin-Desktop.exe",
+      "version": "4.1.2",
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.1.2/DealIt-Admin-Desktop.exe",
       "fileName": "DealIt-Admin-Desktop.exe",
-      "sha256": "fc0ef04c4e2aa3a5617cb975f2a8d22a1886d530c8e35258d5a51bef285675e2",
-      "sizeBytes": 98636672
+      "sha256": "2fa73fb4a13f591629971bfae7cf6a441f2ae0ab60df6f6deab2d60674328908",
+      "sizeBytes": 98637184
     },
     "desktop_outlet": {
-      "version": "4.1.1",
-      "downloadUrl": "https://629181.github.io/Invenntory_Management_APP/downloads/DealIt-Outlets-Desktop.exe",
+      "version": "4.1.2",
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.1.2/DealIt-Outlets-Desktop.exe",
       "fileName": "DealIt-Outlets-Desktop.exe",
-      "sha256": "86c06fffa39018ab40d74092fd4cb722e04296cfc948d8471c880ec66d6b99a4",
-      "sizeBytes": 67724584
+      "sha256": "0097624c917d65aef29eda53c42d6a3fef79779c15c9d6441017ee27d68b11d8",
+      "sizeBytes": 67722872
     },
     "android_admin": {
-      "version": "4.1.1",
-      "versionCode": 6,
-      "downloadUrl": "https://629181.github.io/Invenntory_Management_APP/downloads/admin.apk",
+      "version": "4.1.2",
+      "versionCode": 7,
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.1.2/admin.apk",
       "fileName": "admin.apk",
-      "sha256": "6a200ab35d428d6d3997f0c1e72fb94027955eeb2d52d8474c9574ad58690d77",
-      "sizeBytes": 66090185
+      "sha256": "ca194f6c827a9850a629c5e8e645adcc27e6802b3139851b8cf2751074c1b029",
+      "sizeBytes": 46187659
     },
     "android_outlet": {
-      "version": "4.1.1",
-      "versionCode": 6,
-      "downloadUrl": "https://629181.github.io/Invenntory_Management_APP/downloads/user.apk",
+      "version": "4.1.2",
+      "versionCode": 7,
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.1.2/user.apk",
       "fileName": "user.apk",
-      "sha256": "b8701ecb2808983ab225a585e53b4da79087321fb32eac32637be38f1c3747c1",
-      "sizeBytes": 20251190
+      "sha256": "ddce50bd72023945c51bdd74124c8b360d19191bc5ac15bdfd1a1f6d40bac5ea",
+      "sizeBytes": 2473369
     }
   }
 }
