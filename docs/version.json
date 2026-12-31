@@ -1,7 +1,7 @@
 {
   "version": "4.2.0",
   "releasedAt": "2026-12-31T15:18:00+05:30",
-  "releaseNotes": "v4.2.0 Offline-First Private Shop Release: Private Shop ₹499/30d Offline Shared SQLite DB (TSplus & LAN Ready) with Signed 30-Day Offline Auto-Lock Timer, 1-Click Hot SQLite ZIP Backup & Restore, Independent +₹799/30d Cloud Sync Add-On (Free Offline↔Cloud Switch in Company Profile, or First-Time Bundle ₹1,298/30d), Zero Firebase Business-Data Leakage, and Streamlined Deal It Control Center with Companywise Payments & Custom Discounts.",
+  "releaseNotes": "v4.2.0 Offline-First Private Shop Release: Private Shop ₹499/month Offline Shared SQLite DB (TSplus & LAN Ready) with Signed 30-Day Offline Auto-Lock Timer, 1-Click Hot SQLite ZIP Backup & Restore, Independent +₹799/month Cloud Sync Add-On (Free Offline↔Cloud Switch in Company Profile, or First-Time Bundle ₹1,298/month), Zero Firebase Business-Data Leakage, and Streamlined Deal It Control Center with Companywise Payments & Custom Discounts.",
   "apps": {
     "desktop_admin": {
       "version": "4.2.0",

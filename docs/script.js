@@ -768,11 +768,11 @@
 
       if (summaryPlanBadge) {
         summaryPlanBadge.textContent = cloudOn
-          ? 'Private Store + Cloud Sync (30-Day Cycle)'
-          : 'Private Store · Offline Shared DB (30-Day Cycle)';
+          ? 'Private Store + Cloud Sync (Monthly Plan)'
+          : 'Private Store · Offline Shared DB (Monthly Plan)';
       }
       if (summaryFinalTotal) summaryFinalTotal.textContent = formatINR(totalPrivate);
-      if (summaryPeriod) summaryPeriod.textContent = '/ 30 days';
+      if (summaryPeriod) summaryPeriod.textContent = '/ month';
       if (summaryPerOutletNote) {
         summaryPerOutletNote.textContent = cloudOn
           ? 'Includes Offline Base + Optional Firebase Cloud Sync across Windows PC & Android'
@@ -784,7 +784,7 @@
           <div class="breakdown-row"><span>Private Shop Offline Base (Shared SQLite / TSplus)</span><strong>${formatINR(PRICING.PRIVATE_SHOP_PRICE_MONTHLY)}</strong></div>
           <div class="breakdown-row"><span>Optional Cloud Sync Add-On (PC ↔ Android)</span><strong>${cloudOn ? '+' + formatINR(PRICING.PRIVATE_SHOP_CLOUD_ADDON_MONTHLY) : 'Not Selected (₹0)'}</strong></div>
           <div class="breakdown-row"><span>Nexus AI + 7 Bill Templates + Govt e-Invoice (₹0 API)</span><strong>Included</strong></div>
-          <div class="breakdown-row"><span>30-Day Total Payable</span><strong>${formatINR(totalPrivate)}</strong></div>
+          <div class="breakdown-row"><span>Monthly Total Payable</span><strong>${formatINR(totalPrivate)}</strong></div>
         `;
       }
       return;
@@ -808,16 +808,16 @@
     const monthlySubtotal = PRICING.BASE_PRICE_MONTHLY + extraCostMonthly;
     const effectiveMonthlyPerOutlet = monthlySubtotal / pricingState.outlets;
 
-    if (summaryPlanBadge) summaryPlanBadge.textContent = `Multi-Outlet · Up to ${totalCapacity} Outlets (30-Day Cycle)`;
+    if (summaryPlanBadge) summaryPlanBadge.textContent = `Multi-Outlet · Up to ${totalCapacity} Outlets (Monthly Plan)`;
     if (summaryFinalTotal) summaryFinalTotal.textContent = formatINR(Math.round(monthlySubtotal));
-    if (summaryPeriod) summaryPeriod.textContent = '/ 30 days';
+    if (summaryPeriod) summaryPeriod.textContent = '/ month';
     if (summaryPerOutletNote) {
-      summaryPerOutletNote.textContent = `Effective ${formatINR(effectiveMonthlyPerOutlet, 2)} per outlet · Mid-cycle additions billed on Day 30`;
+      summaryPerOutletNote.textContent = `Effective ${formatINR(effectiveMonthlyPerOutlet, 2)} per outlet/month · Mid-cycle additions billed on Day 30`;
     }
 
     if (priceBreakdownList) {
       let rows = `
-        <div class="breakdown-row"><span>Base Plan (up to ${PRICING.BASE_OUTLETS} outlets · 30d)</span><strong>${formatINR(PRICING.BASE_PRICE_MONTHLY)}</strong></div>
+        <div class="breakdown-row"><span>Base Plan (up to ${PRICING.BASE_OUTLETS} outlets / month)</span><strong>${formatINR(PRICING.BASE_PRICE_MONTHLY)}</strong></div>
       `;
       if (extraBlocks > 0) {
         rows += `
@@ -826,7 +826,7 @@
       }
       rows += `
         <div class="breakdown-row"><span>Companion Deal It Outlet App + Nexus AI</span><strong>Included</strong></div>
-        <div class="breakdown-row"><span>Consolidated 30-Day Renewal Total</span><strong>${formatINR(monthlySubtotal)}</strong></div>
+        <div class="breakdown-row"><span>Consolidated Monthly Renewal Total</span><strong>${formatINR(monthlySubtotal)}</strong></div>
       `;
       priceBreakdownList.innerHTML = rows;
     }
