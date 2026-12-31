@@ -1,14 +1,14 @@
 {
-  "version": "4.1.2",
-  "releasedAt": "2026-12-30T13:16:00+05:30",
-  "releaseNotes": "v4.1.2 Pre-Launch Release: Permanent Release-Signed R8-Shrunk Android APKs (Outlet APK 2.36 MB, Admin APK 44 MB), GitHub Releases CDN Hosting, 7 Bill Templates, Company Logo & Signature Sync, Owner/Staff PIN Lock & Nexus AI v8.",
+  "version": "4.2.0",
+  "releasedAt": "2026-12-31T15:18:00+05:30",
+  "releaseNotes": "v4.2.0 Offline-First Private Shop Release: Private Shop ₹499/30d Offline Shared SQLite DB (TSplus & LAN Ready) with Signed 30-Day Offline Auto-Lock Timer, 1-Click Hot SQLite ZIP Backup & Restore, Independent +₹799/30d Cloud Sync Add-On (Free Offline↔Cloud Switch in Company Profile, or First-Time Bundle ₹1,298/30d), Zero Firebase Business-Data Leakage, and Streamlined Deal It Control Center with Companywise Payments & Custom Discounts.",
   "apps": {
     "desktop_admin": {
-      "version": "4.1.2",
-      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.1.2/DealIt-Admin-Desktop.exe",
+      "version": "4.2.0",
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.2.0/DealIt-Admin-Desktop.exe",
       "fileName": "DealIt-Admin-Desktop.exe",
-      "sha256": "2fa73fb4a13f591629971bfae7cf6a441f2ae0ab60df6f6deab2d60674328908",
-      "sizeBytes": 98637184
+      "sha256": "86b4b34a1806bf800871a9085f04961ccaf88d0e5d35c1b8d87eec8c9dbc3116",
+      "sizeBytes": 99589080
     },
     "desktop_outlet": {
       "version": "4.1.2",
@@ -18,12 +18,12 @@
       "sizeBytes": 67722872
     },
     "android_admin": {
-      "version": "4.1.2",
-      "versionCode": 7,
-      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.1.2/admin.apk",
+      "version": "4.2.0",
+      "versionCode": 8,
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.2.0/admin.apk",
       "fileName": "admin.apk",
-      "sha256": "ca194f6c827a9850a629c5e8e645adcc27e6802b3139851b8cf2751074c1b029",
-      "sizeBytes": 46187659
+      "sha256": "76478318c380f28b6dd9f5f2be709c7d02ab376b6d3f076092a4fb78cad179c4",
+      "sizeBytes": 46204039
     },
     "android_outlet": {
       "version": "4.1.2",

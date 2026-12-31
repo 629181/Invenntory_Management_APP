@@ -721,7 +721,8 @@
      3. Interactive Pricing Calculator (Exact SubscriptionPlanCalculator.kt)
      ------------------------------------------------------------------------ */
   const PRICING = {
-    PRIVATE_SHOP_PRICE_MONTHLY: 799,
+    PRIVATE_SHOP_PRICE_MONTHLY: 499,
+    PRIVATE_SHOP_CLOUD_ADDON_MONTHLY: 799,
     BASE_OUTLETS: 5,
     BASE_PRICE_MONTHLY: 1799,
     EXTRA_BLOCK_SIZE: 2,
@@ -733,12 +734,14 @@
     mode: 'MULTI_OUTLET', // 'PRIVATE_SHOP' | 'MULTI_OUTLET'
     outlets: 5,
     isAnnual: false,
+    privateCloudAddon: false,
   };
 
   const modePrivateBtn = document.getElementById('modePrivateBtn');
   const modeMultiBtn = document.getElementById('modeMultiBtn');
   const multiOutletControls = document.getElementById('multiOutletControls');
   const privateShopControls = document.getElementById('privateShopControls');
+  const privateCloudAddonChk = document.getElementById('privateCloudAddonChk');
   const outletRange = document.getElementById('outletRange');
   const outletCountDisplay = document.getElementById('outletCountDisplay');
   const outletMinus = document.getElementById('outletMinus');
@@ -760,17 +763,28 @@
       multiOutletControls?.classList.add('hidden');
       privateShopControls?.classList.remove('hidden');
 
-      if (summaryPlanBadge) summaryPlanBadge.textContent = 'Private Single Store (30-Day Cycle)';
-      if (summaryFinalTotal) summaryFinalTotal.textContent = formatINR(PRICING.PRIVATE_SHOP_PRICE_MONTHLY);
+      const cloudOn = Boolean(pricingState.privateCloudAddon);
+      const totalPrivate = PRICING.PRIVATE_SHOP_PRICE_MONTHLY + (cloudOn ? PRICING.PRIVATE_SHOP_CLOUD_ADDON_MONTHLY : 0);
+
+      if (summaryPlanBadge) {
+        summaryPlanBadge.textContent = cloudOn
+          ? 'Private Store + Cloud Sync (30-Day Cycle)'
+          : 'Private Store · Offline Shared DB (30-Day Cycle)';
+      }
+      if (summaryFinalTotal) summaryFinalTotal.textContent = formatINR(totalPrivate);
       if (summaryPeriod) summaryPeriod.textContent = '/ 30 days';
-      if (summaryPerOutletNote) summaryPerOutletNote.textContent = 'Flat 30-day license · Includes Nexus AI, Govt e-Invoice & UPI QR PDFs';
+      if (summaryPerOutletNote) {
+        summaryPerOutletNote.textContent = cloudOn
+          ? 'Includes Offline Base + Optional Firebase Cloud Sync across Windows PC & Android'
+          : '100% Offline Shared SQLite (TSplus / LAN ready) · Signed 30-day offline timeout';
+      }
 
       if (priceBreakdownList) {
         priceBreakdownList.innerHTML = `
-          <div class="breakdown-row"><span>Store Locations Included</span><strong>1 Private Shop</strong></div>
-          <div class="breakdown-row"><span>Nexus AI + Govt e-Invoice (₹0 API)</span><strong>Included</strong></div>
-          <div class="breakdown-row"><span>Scannable UPI QR &amp; Firebase RTDB Sync</span><strong>Included</strong></div>
-          <div class="breakdown-row"><span>30-Day Total Payable</span><strong>${formatINR(PRICING.PRIVATE_SHOP_PRICE_MONTHLY)}</strong></div>
+          <div class="breakdown-row"><span>Private Shop Offline Base (Shared SQLite / TSplus)</span><strong>${formatINR(PRICING.PRIVATE_SHOP_PRICE_MONTHLY)}</strong></div>
+          <div class="breakdown-row"><span>Optional Cloud Sync Add-On (PC ↔ Android)</span><strong>${cloudOn ? '+' + formatINR(PRICING.PRIVATE_SHOP_CLOUD_ADDON_MONTHLY) : 'Not Selected (₹0)'}</strong></div>
+          <div class="breakdown-row"><span>Nexus AI + 7 Bill Templates + Govt e-Invoice (₹0 API)</span><strong>Included</strong></div>
+          <div class="breakdown-row"><span>30-Day Total Payable</span><strong>${formatINR(totalPrivate)}</strong></div>
         `;
       }
       return;
@@ -820,6 +834,11 @@
 
   modePrivateBtn?.addEventListener('click', () => {
     pricingState.mode = 'PRIVATE_SHOP';
+    updatePricingUI();
+  });
+
+  privateCloudAddonChk?.addEventListener('change', (e) => {
+    pricingState.privateCloudAddon = Boolean(e.target.checked);
     updatePricingUI();
   });
 
