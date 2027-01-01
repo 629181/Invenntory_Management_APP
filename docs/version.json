@@ -1,14 +1,14 @@
 {
-  "version": "4.2.0",
-  "releasedAt": "2026-12-31T15:18:00+05:30",
-  "releaseNotes": "v4.2.0 Offline-First Private Shop Release: Private Shop ₹499/month Offline Shared SQLite DB (TSplus & LAN Ready) with Signed 30-Day Offline Auto-Lock Timer, 1-Click Hot SQLite ZIP Backup & Restore, Independent +₹799/month Cloud Sync Add-On (Free Offline↔Cloud Switch in Company Profile, or First-Time Bundle ₹1,298/month), Zero Firebase Business-Data Leakage, and Streamlined Deal It Control Center with Companywise Payments & Custom Discounts.",
+  "version": "4.3.0",
+  "releasedAt": "2027-01-01T09:05:00+05:30",
+  "releaseNotes": "v4.3.0 Major Mobile & Desktop Upgrade: 100% Offline Nexus AI v8 (49 Intents with Task/Analysis/Guide badges), Full Mobile Enterprise B2B Suite (6 Tabs + New Bill + 7 A4/Thermal Templates + Banking), Strict Owner vs Staff Role Lock, Prominent Offline SQLite <-> Cloud Sync Switch, and Bulletproof Auto-Updater with Manual Update Check.",
   "apps": {
     "desktop_admin": {
-      "version": "4.2.0",
-      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.2.0/DealIt-Admin-Desktop.exe",
+      "version": "4.3.0",
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.3.0/DealIt-Admin-Desktop.exe",
       "fileName": "DealIt-Admin-Desktop.exe",
-      "sha256": "86b4b34a1806bf800871a9085f04961ccaf88d0e5d35c1b8d87eec8c9dbc3116",
-      "sizeBytes": 99589080
+      "sha256": "2279693ffa297ef102a1486caa58fb53ec018be83eeaaf1dfba1977f27c7d53e",
+      "sizeBytes": 131309696
     },
     "desktop_outlet": {
       "version": "4.1.2",
@@ -18,12 +18,12 @@
       "sizeBytes": 67722872
     },
     "android_admin": {
-      "version": "4.2.0",
-      "versionCode": 8,
-      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.2.0/admin.apk",
+      "version": "4.3.0",
+      "versionCode": 9,
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.3.0/admin.apk",
       "fileName": "admin.apk",
-      "sha256": "76478318c380f28b6dd9f5f2be709c7d02ab376b6d3f076092a4fb78cad179c4",
-      "sizeBytes": 46204039
+      "sha256": "08c2a799495c18359772f0a489cfa9dc3d2989dd20c4ca5c600cee57f7876a95",
+      "sizeBytes": 46397050
     },
     "android_outlet": {
       "version": "4.1.2",
