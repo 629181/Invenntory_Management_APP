@@ -1,34 +1,34 @@
 {
-  "version": "4.3.0",
-  "releasedAt": "2027-01-01T09:05:00+05:30",
-  "releaseNotes": "v4.3.0 Major Mobile & Desktop Upgrade: 100% Offline Nexus AI v8 (49 Intents with Task/Analysis/Guide badges), Full Mobile Enterprise B2B Suite (6 Tabs + New Bill + 7 A4/Thermal Templates + Banking), Strict Owner vs Staff Role Lock, Prominent Offline SQLite <-> Cloud Sync Switch, and Bulletproof Auto-Updater with Manual Update Check.",
+  "version": "4.4.0",
+  "releasedAt": "2027-01-01T11:15:00+05:30",
+  "releaseNotes": "v4.4.0 Upgrade: Added optional FSSAI License No. & ISO Certification No. in Company Registration, Profile & all A4/Thermal bills (supporting businesses without GSTIN); Added Private Shop Desktop click-to-rename, Add & Delete Inventory columns (Multi-Outlet layout unchanged); Full Desktop-parity Mobile Enterprise B2B JSON + NIC e-Invoice Export/Import & Clean 3-Column Mobile Inventory Table.",
   "apps": {
     "desktop_admin": {
-      "version": "4.3.0",
-      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.3.0/DealIt-Admin-Desktop.exe",
+      "version": "4.4.0",
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.4.0/DealIt-Admin-Desktop.exe",
       "fileName": "DealIt-Admin-Desktop.exe",
-      "sha256": "2279693ffa297ef102a1486caa58fb53ec018be83eeaaf1dfba1977f27c7d53e",
-      "sizeBytes": 131309696
+      "sha256": "09930f0450b1ba1165565e6f256230cb3552668c1003a2909b7e2037d0e2f5c5",
+      "sizeBytes": 131328008
     },
     "desktop_outlet": {
       "version": "4.1.2",
-      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.3.0/DealIt-Outlets-Desktop.exe",
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.4.0/DealIt-Outlets-Desktop.exe",
       "fileName": "DealIt-Outlets-Desktop.exe",
       "sha256": "0097624c917d65aef29eda53c42d6a3fef79779c15c9d6441017ee27d68b11d8",
       "sizeBytes": 67722872
     },
     "android_admin": {
-      "version": "4.3.0",
-      "versionCode": 9,
-      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.3.0/admin.apk",
+      "version": "4.4.0",
+      "versionCode": 10,
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.4.0/admin.apk",
       "fileName": "admin.apk",
-      "sha256": "08c2a799495c18359772f0a489cfa9dc3d2989dd20c4ca5c600cee57f7876a95",
-      "sizeBytes": 46397050
+      "sha256": "1efdb4e2b11d2d941384ebbf6c76c1568eec4c45152efe62d456333a7d82fe0f",
+      "sizeBytes": 46446198
     },
     "android_outlet": {
       "version": "4.1.2",
       "versionCode": 7,
-      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.3.0/user.apk",
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.4.0/user.apk",
       "fileName": "user.apk",
       "sha256": "ddce50bd72023945c51bdd74124c8b360d19191bc5ac15bdfd1a1f6d40bac5ea",
       "sizeBytes": 2473369
