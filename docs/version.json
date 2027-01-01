@@ -12,7 +12,7 @@
     },
     "desktop_outlet": {
       "version": "4.1.2",
-      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.1.2/DealIt-Outlets-Desktop.exe",
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.3.0/DealIt-Outlets-Desktop.exe",
       "fileName": "DealIt-Outlets-Desktop.exe",
       "sha256": "0097624c917d65aef29eda53c42d6a3fef79779c15c9d6441017ee27d68b11d8",
       "sizeBytes": 67722872
@@ -28,7 +28,7 @@
     "android_outlet": {
       "version": "4.1.2",
       "versionCode": 7,
-      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.1.2/user.apk",
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.3.0/user.apk",
       "fileName": "user.apk",
       "sha256": "ddce50bd72023945c51bdd74124c8b360d19191bc5ac15bdfd1a1f6d40bac5ea",
       "sizeBytes": 2473369
