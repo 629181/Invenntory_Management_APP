@@ -1,37 +1,37 @@
 {
-  "version": "4.5.0",
-  "releasedAt": "2027-01-01T13:40:00+05:30",
-  "releaseNotes": "v4.5.0 Full Pro Accounting & Unified Dashboard Release: 6 Desktop-parity tabular Mobile Pro Accounting sub-tabs (Purchases & ITC, Expenses, GST Filing GSTR-1/3B CSV, Expiry & Barcodes, Loyalty & WhatsApp Catalogue, Staff & Anti-Theft Audit Log), and single unified Dashboard Net Profit & Loss across POS + Checkout + Enterprise B2B − Expenses − Expired Stock on Desktop & Android.",
+  "version": "4.6.0",
+  "releasedAt": "2027-01-02T12:45:00+05:30",
+  "releaseNotes": "v4.6.0 Mobile Pro/B2B Redesign, Live Template PDF Previews & Custom Date Billing History: Redesigned Mobile Pro/B2B Sidebar Drawer with B2B Billing Summary cards, clean scrollable Bills view with Status + Calendar Date filter, 6-Card Pro Accounting Hub redirecting to full dedicated views, symbolic Reset icon on New Bill, live PdfRenderer sample previews for all 7 A4/Thermal templates with View Full PDF, and newest-first Billing History with Custom Calendar Date Filter across all 4 Desktop & Android apps.",
   "apps": {
     "desktop_admin": {
-      "version": "4.5.0",
-      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.5.0/DealIt-Admin-Desktop.exe",
+      "version": "4.6.0",
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.6.0/DealIt-Admin-Desktop.exe",
       "fileName": "DealIt-Admin-Desktop.exe",
-      "sha256": "d9e270463bd21cecb6c893d158af213d96d347f16b02a1f3d46237479aed723c",
-      "sizeBytes": 131333160
+      "sha256": "0e913675be2903cc36696faf2f7b520891ac247612b86a1ae7958b079d7acf7e",
+      "sizeBytes": 131335912
     },
     "desktop_outlet": {
-      "version": "4.1.2",
-      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.5.0/DealIt-Outlets-Desktop.exe",
+      "version": "4.6.0",
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.6.0/DealIt-Outlets-Desktop.exe",
       "fileName": "DealIt-Outlets-Desktop.exe",
-      "sha256": "0097624c917d65aef29eda53c42d6a3fef79779c15c9d6441017ee27d68b11d8",
-      "sizeBytes": 67722872
+      "sha256": "db9efab39dee11f065050a114971647570a33efcf717918a8ce0e294e9e42a05",
+      "sizeBytes": 67724320
     },
     "android_admin": {
-      "version": "4.5.0",
-      "versionCode": 14,
-      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.5.0/admin.apk",
+      "version": "4.6.0",
+      "versionCode": 15,
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.6.0/admin.apk",
       "fileName": "admin.apk",
-      "sha256": "17a65c1f7ad9402185ff4cd99345428ae6c264c712dda169a6054d8402d1625f",
-      "sizeBytes": 46479014
+      "sha256": "ab08dd596bbd1afdec6b2493c9cd66ed0d66508fe3b8c8b4e77f812655b0deda",
+      "sizeBytes": 46723598
     },
     "android_outlet": {
-      "version": "4.1.2",
-      "versionCode": 7,
-      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.5.0/user.apk",
+      "version": "4.6.0",
+      "versionCode": 8,
+      "downloadUrl": "https://github.com/629181/Invenntory_Management_APP/releases/download/v4.6.0/user.apk",
       "fileName": "user.apk",
-      "sha256": "ddce50bd72023945c51bdd74124c8b360d19191bc5ac15bdfd1a1f6d40bac5ea",
-      "sizeBytes": 2473369
+      "sha256": "0ca0f583d084b35d3027cca9381813565b194958577d4381883f4118ff2ea943",
+      "sizeBytes": 2662377
     }
   }
 }
